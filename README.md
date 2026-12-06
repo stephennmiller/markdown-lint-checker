@@ -68,6 +68,9 @@ Tidemark needs Node.js 22 and has no runtime dependencies.
 npm test
 ```
 
+`main` is protected: every change goes through a pull request with one
+approving review.
+
 The code is split into four layers, each depending only on the ones before it:
 
 - `src/parse.js` reads a file into lines, each tagged with its kind.
@@ -81,6 +84,15 @@ The code is split into four layers, each depending only on the ones before it:
 The work is planned with [taskgraph](https://www.npmjs.com/package/taskgraph-ai)
 (`npm install -g taskgraph-ai`). Tasks live in `.taskgraph/tasks/tasks.json`,
 and each task is a GitHub issue.
+
+After cloning, run this once so Git merges `tasks.json` task by task. Without
+it, two branches that both change tasks conflict line by line:
+
+```sh
+taskgraph init --merge-driver
+```
+
+Day to day:
 
 ```sh
 taskgraph next                          # what to work on now
