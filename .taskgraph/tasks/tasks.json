@@ -864,10 +864,19 @@
         "metadata": {
           "taskLinks": {
             "1": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 18,
+            "url": "https://github.com/stephennmiller/tidemark/issues/18",
+            "syncedAt": "2026-12-07T20:51:47.579Z",
+            "lastPushedStatus": "deferred",
+            "bodyHash": "481cc33b15de653ee326cc9138ddf322dcfbce6276e105063c0c7b71770f2f30",
+            "includeDetails": true
           }
         },
         "createdAt": "2026-12-07T20:51:26.228Z",
-        "updatedAt": "2026-12-07T20:51:29.424Z"
+        "updatedAt": "2026-12-07T20:51:47.633Z"
       }
     ],
     "metadata": {
@@ -890,7 +899,7 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-07T20:51:29.424Z",
+      "lastModified": "2026-12-07T20:51:47.634Z",
       "taskCount": 14,
       "completedCount": 0,
       "tags": [
