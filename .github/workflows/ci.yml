@@ -13,8 +13,13 @@ jobs:
   # The main ruleset requires this check by name, so keep the job ID "test".
   test:
     runs-on: ubuntu-latest
+    # A hung test would otherwise hold the required check for GitHub's 6-hour default.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Nothing here pushes, so don't leave the token in .git/config.
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
