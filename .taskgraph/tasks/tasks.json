@@ -239,7 +239,7 @@
         "id": "4",
         "title": "Find and fix trailing spaces and extra blank lines",
         "description": "Implement src/rules/trailing-space.js and src/rules/blank-lines.js (both fixable), and add the --fix flag to bin/tidemark.js so fixable rules rewrite files in place, preserving original line endings, and idempotently.",
-        "details": "trailing-space: check(doc) reports each line ending in spaces/tabs at the column of the first trailing whitespace character; fix(doc) returns lines with trailing whitespace stripped, endings preserved. blank-lines: check(doc) reports runs of two+ consecutive blank lines (once per run) and a file not ending in exactly one newline; fix(doc) collapses consecutive blank lines to one and normalizes the file to end with exactly one newline. CLI: add --fix parsing; when present, run only fixable rules' fix() to produce new content, write back to disk only if changed, byte-for-byte identical otherwise, then re-run check() on the fixed content and report only remaining problems (from any enabled rule, not just fixable ones). Ensure running --fix twice is idempotent (second run produces no changes).",
+        "details": "trailing-space: check(doc) reports each line ending in spaces/tabs at the column of the first trailing whitespace character; fix(doc) returns lines with trailing whitespace stripped, endings preserved. blank-lines: check(doc) reports runs of two+ consecutive blank lines (once per run) and a file not ending in exactly one newline; fix(doc) collapses consecutive blank lines to one and normalizes the file to end with exactly one newline. CLI: add --fix parsing; when present, run only fixable rules' fix() to produce new content, write back to disk only if changed, byte-for-byte identical otherwise, then re-run check() on the fixed content and report only remaining problems (from any enabled rule, not just fixable ones). Ensure running --fix twice is idempotent (second run produces no changes).\n<info added on 2026-12-07T20:00:35.364Z>\nHeads-up from task 1: parse.js keeps each line's own ending (\\n, \\r\\n, or none on a last line with no newline). When blank-lines --fix adds a missing final newline or drops extra ones, reuse the file's ending (the previous line's, else \\n) instead of always writing \\n, so a CRLF file stays CRLF (PRD criterion 15). Line 1's content can start with a byte order mark; keep it.\n</info added on 2026-12-07T20:00:35.364Z>",
         "testStrategy": "Unit tests for each rule's check/fix on in-memory docs, including \\r\\n fixtures to confirm endings are preserved. CLI integration test: copy a fixture to a temp file, run --fix, diff byte-for-byte against expected output, run --fix again and confirm no further changes (idempotency, PRD criterion 9). Cover PRD acceptance criteria 4, 8, 9, 15.",
         "priority": "high",
         "dependencies": [
@@ -323,7 +323,7 @@
             "assignee": "wilsonthebaptiste"
           }
         },
-        "updatedAt": "2026-12-06T20:10:20.848Z",
+        "updatedAt": "2026-12-07T20:00:35.368Z",
         "assignee": "wilsonthebaptiste"
       },
       {
@@ -673,6 +673,84 @@
           }
         },
         "updatedAt": "2026-12-06T21:38:21.185Z"
+      },
+      {
+        "id": "10",
+        "title": "Skip YAML front matter when linting",
+        "description": "Many docs sites (Jekyll, Hugo, Docusaurus) start Markdown files with a YAML front matter block between --- lines. parse.js tags those lines as Markdown: a YAML comment such as \"# draft\" becomes a level-1 heading, and a YAML list entry such as \"- docs\" becomes a list item. So first-heading-h1 and heading-increment pass or fail for the wrong reason, and the front matter \"-\" becomes the marker list-marker enforces on the rest of the file. The PRD puts front matter out of scope for v1; this is a follow-up.",
+        "details": "In parse.js, when line 1 is exactly --- (after an optional byte order mark), tag every line up to and including the next line that is exactly --- or ... as a new kind, front-matter. If no closing line is found, the file has no front matter and nothing changes. heading-increment, first-heading-h1, list-marker and line-length then ignore these lines because they only look at their own kinds.",
+        "testStrategy": "Unit tests in test/parse.test.js: front matter holding \"# draft\" and \"- docs\" is tagged front-matter and the first body heading is still a heading; a --- line that is not line 1 stays text; an unclosed block leaves every line tagged as before.",
+        "status": "deferred",
+        "dependencies": [],
+        "priority": "low",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "Lines of a front matter block at the top of a file are tagged front-matter, not heading or list-item",
+            "checked": false
+          },
+          {
+            "text": "A --- line anywhere but line 1, or a block with no closing line, changes nothing",
+            "checked": false
+          }
+        ],
+        "metadata": {
+          "taskLinks": {
+            "1": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 12,
+            "url": "https://github.com/stephennmiller/tidemark/issues/12",
+            "syncedAt": "2026-12-07T20:00:46.462Z",
+            "lastPushedStatus": "deferred",
+            "bodyHash": "6c06973da585be4651fc6df2543f42d343e7e91d9680be3ef8e9a2b41b23e8d9",
+            "includeDetails": true
+          }
+        },
+        "createdAt": "2026-12-07T20:00:31.199Z",
+        "updatedAt": "2026-12-07T20:00:46.466Z"
+      },
+      {
+        "id": "11",
+        "title": "Skip Markdown inside HTML comments",
+        "description": "Lines inside a multi-line HTML comment are tagged as Markdown, so commented-out headings and lists are linted, and --fix can rewrite list markers inside the comment. Found in the code review of task 1. The PRD treats HTML blocks as text and puts HTML out of scope for v1; this is a follow-up.",
+        "details": "In parse.js, track comment state the way fence state is tracked: outside a fence, a line starting (after up to 3 spaces) with <!-- opens a comment that runs to the first line containing -->. Tag every line from the opener to the closer, inclusive, as a new kind, html-comment. A comment that opens and closes on one line changes only that line. An unclosed comment runs to the end of the file, like an unclosed fence. Inside a fence, <!-- stays code.",
+        "testStrategy": "Unit tests in test/parse.test.js: \"<!--\", \"# c\", \"- x\", \"-->\" are all tagged html-comment; a one-line comment followed by \"# h\" keeps the heading; \"<!--\" inside a fence stays code.",
+        "status": "deferred",
+        "dependencies": [],
+        "priority": "low",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "Lines inside a multi-line HTML comment are tagged html-comment, not heading or list-item",
+            "checked": false
+          },
+          {
+            "text": "A one-line comment does not change how the following lines are tagged",
+            "checked": false
+          },
+          {
+            "text": "<!-- inside a fenced code block is still code",
+            "checked": false
+          }
+        ],
+        "metadata": {
+          "taskLinks": {
+            "1": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 13,
+            "url": "https://github.com/stephennmiller/tidemark/issues/13",
+            "syncedAt": "2026-12-07T20:00:47.775Z",
+            "lastPushedStatus": "deferred",
+            "bodyHash": "2c225d14e7de57f9e3c1dfbcf8fe70b4ff6535622242fb81ba1c7622271f5430",
+            "includeDetails": true
+          }
+        },
+        "createdAt": "2026-12-07T20:00:31.278Z",
+        "updatedAt": "2026-12-07T20:00:47.776Z"
       }
     ],
     "metadata": {
@@ -695,13 +773,13 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-06T21:38:22.504Z",
-      "taskCount": 9,
+      "lastModified": "2026-12-07T20:00:47.776Z",
+      "taskCount": 11,
       "completedCount": 0,
       "tags": [
         "master"
       ],
-      "highestId": 9
+      "highestId": 11
     }
   }
 }
