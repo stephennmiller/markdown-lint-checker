@@ -5,27 +5,27 @@
         "id": "1",
         "title": "Set up the project and read Markdown files line by line",
         "description": "Set up the Node.js ESM project (package.json, npm test script) and implement src/parse.js, the document model that tags each line of a Markdown file.",
-        "details": "Create package.json with \"type\": \"module\", \"engines\": { \"node\": \">=22\" }, and a \"test\" script running `node --test`. No runtime dependencies. Implement src/parse.js exporting a function (e.g. parseDocument(text)) that splits text into lines while preserving original line endings (\\n or \\r\\n) per line so --fix can reproduce them later. Tag each line with a kind: 'blank', 'heading' (ATX only, # through ######, with level), 'list-item' (marker: - * +, and indent), 'fence-open' (backtick or tilde, captures info string), 'fence-close', 'code' (lines inside an open fence), and 'text' (everything else, including setext headings, HTML blocks, indented code blocks per out-of-scope). Track fence state so lines inside a fence are never tagged heading/list-item even if they look like one. Store enough per-line data (raw content, ending, kind, and kind-specific fields) for later layers. Set up test/fixtures/ directory convention.",
+        "details": "Create package.json with \"type\": \"module\", \"engines\": { \"node\": \">=22\" }, and a \"test\" script running `node --test`. No runtime dependencies. Implement src/parse.js exporting a function (e.g. parseDocument(text)) that splits text into lines while preserving original line endings (\\n or \\r\\n) per line so --fix can reproduce them later. Tag each line with a kind: 'blank', 'heading' (ATX only, # through ######, with level), 'list-item' (marker: - * +, and indent), 'fence-open' (backtick or tilde, captures info string), 'fence-close', 'code' (lines inside an open fence), and 'text' (everything else, including setext headings, HTML blocks, indented code blocks per out-of-scope). Track fence state so lines inside a fence are never tagged heading/list-item even if they look like one. Store enough per-line data (raw content, ending, kind, and kind-specific fields) for later layers. Set up test/fixtures/ directory convention.\n<info added on 2026-12-07T19:54:04.818Z>\nAdded package.json (ESM, node>=22, npm test = node --test) and src/parse.js. parseDocument(text) returns an array of { content, ending, kind } lines; heading adds level, list-item adds marker and indent (leading whitespace length, so it is the marker column), fence-open adds fence and info. Decisions: whitespace-only lines are blank; everything inside a fence, blanks included, is code; an unclosed fence runs to EOF; thematic breaks (* * *, - - -) are text; fences are recognized at any indent so fences nested under list items still protect their code from --fix. test/fixtures/** is -text in .gitattributes so fixtures keep their CRLF bytes.\n</info added on 2026-12-07T19:54:04.818Z>",
         "testStrategy": "node --test unit tests for src/parse.js covering: blank lines, ATX headings level 1-6, list items with each marker type and indentation, backtick and tilde fences with/without info strings, text inside fences not tagged as heading/list-item, and preservation of \\n vs \\r\\n endings including a Windows-line-ending fixture.",
         "priority": "high",
         "dependencies": [],
-        "status": "pending",
+        "status": "review",
         "acceptanceCriteria": [
           {
             "text": "npm test runs via node --test with zero existing tests passing trivially",
-            "checked": false
+            "checked": true
           },
           {
             "text": "parse.js correctly tags headings, list items, fences, code, blank, and text lines",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Lines inside a fenced code block are never tagged as heading or list-item",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Original line endings (\\n and \\r\\n) are preserved per line in the model",
-            "checked": false
+            "checked": true
           }
         ],
         "createdAt": "2026-12-06T19:50:48.203Z",
@@ -64,7 +64,7 @@
             "assignee": "stephennmiller"
           }
         },
-        "updatedAt": "2026-12-06T21:13:37.982Z",
+        "updatedAt": "2026-12-07T19:54:05.048Z",
         "assignee": "stephennmiller"
       },
       {
@@ -695,7 +695,7 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-06T21:38:22.504Z",
+      "lastModified": "2026-12-07T19:54:05.048Z",
       "taskCount": 9,
       "completedCount": 0,
       "tags": [
