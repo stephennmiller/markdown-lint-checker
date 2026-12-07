@@ -795,6 +795,47 @@
           }
         },
         "updatedAt": "2026-12-07T20:09:07.168Z"
+      },
+      {
+        "id": "13",
+        "title": "Recognize headings and fences inside blockquotes",
+        "description": "Every line inside a blockquote starts with >, so parse.js tags it as text, including a quoted fence (\"> ```\") and a quoted heading (\"> # h\"). The rules then miss headings and fences inside blockquotes, and once line-length exists it can flag long code lines inside a quoted fence, because only code lines are exempt. --fix rewrites nothing there, since text lines are left alone. Found in the third code review of task 1 (#15). The PRD does not say whether blockquotes are in scope, so this waits until after v1.",
+        "details": "In parse.js, strip a leading blockquote marker (up to 3 spaces, then >, then one optional space, repeated for nested quotes) before tagging, and track fence state inside the quote the same way as outside it. Keep content unchanged so --fix still writes each line back byte for byte, and count the stripped prefix in list-item indent so content[indent] is still the marker. A fence opened inside a blockquote ends when the blockquote ends.",
+        "testStrategy": "Unit tests in test/parse.test.js: \"> ```\", \"> # h\", \"> ```\" are tagged fence-open, code, fence-close; \"> # Title\" is a heading; \"> - item\" is a list item whose indent points at the marker; a blockquote that ends while its fence is open does not leave the lines after it tagged code.",
+        "status": "deferred",
+        "dependencies": [],
+        "priority": "low",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "Headings, list items and fences inside a blockquote get the same kinds as outside one",
+            "checked": false
+          },
+          {
+            "text": "Lines inside a fence inside a blockquote are tagged code",
+            "checked": false
+          },
+          {
+            "text": "A fence opened inside a blockquote ends when the blockquote ends",
+            "checked": false
+          }
+        ],
+        "metadata": {
+          "taskLinks": {
+            "1": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 17,
+            "url": "https://github.com/stephennmiller/tidemark/issues/17",
+            "syncedAt": "2026-12-07T20:34:34.160Z",
+            "lastPushedStatus": "deferred",
+            "bodyHash": "d9c3bba2f28ac4efac78226992c05f6ad4a8dae6baf94cc8a4f8f84cb835b288",
+            "includeDetails": true
+          }
+        },
+        "createdAt": "2026-12-07T20:34:21.696Z",
+        "updatedAt": "2026-12-07T20:34:34.170Z"
       }
     ],
     "metadata": {
@@ -817,13 +858,13 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-07T20:09:07.169Z",
-      "taskCount": 12,
+      "lastModified": "2026-12-07T20:34:34.171Z",
+      "taskCount": 13,
       "completedCount": 0,
       "tags": [
         "master"
       ],
-      "highestId": 12
+      "highestId": 13
     }
   }
 }
