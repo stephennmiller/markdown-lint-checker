@@ -1,2 +1,5 @@
 .taskgraph/tasks/tasks.json merge=taskgraph
 .taskgraph/tasks/archive.json merge=taskgraph-archive
+
+# Fixtures must stay byte-exact, including their line endings
+test/fixtures/** -text
