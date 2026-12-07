@@ -751,6 +751,48 @@
         },
         "createdAt": "2026-12-07T20:00:31.278Z",
         "updatedAt": "2026-12-07T20:00:47.776Z"
+      },
+      {
+        "id": "12",
+        "title": "Block commits that add files over 5,000 tokens",
+        "description": "Add the pre-commit hook from taskgraph-ai that rejects staged files over 5,000 tokens (bytes / 4, about 20 KB). Big files are hard for agents to read and edit, so the limit keeps the code in small files as the linter grows.",
+        "details": "Copy .githooks/check-file-size.mjs and .githooks/install.mjs from github.com/stephennmiller/taskgraph-ai (main) into .githooks/. Add .githooks/pre-commit: #!/bin/sh, set -eu, cd \"$(git rev-parse --show-toplevel)\", exec node .githooks/check-file-size.mjs. Make it executable (chmod +x .githooks/pre-commit). Add \"prepare\": \"node .githooks/install.mjs\" to the package.json scripts, so npm install sets core.hooksPath to .githooks (or run git config core.hooksPath .githooks). Adapt the copies: empty LEGACY_OVERSIZED, whose three entries are taskgraph-ai paths (no tidemark file is over the limit today); drop the evals/baseline.json pattern; reword the install.mjs message about a pre-push format check, which tidemark does not have. Keep the /^\\.taskgraph\\/tasks\\// pattern: tasks.json is already 39 KB (about 9,900 tokens) and changes in most commits. Tuning: MAX_TOKENS sets the limit, IGNORED_PATTERNS skips lockfiles, generated output, media and similar, and LEGACY_OVERSIZED lists exact paths of existing big files until each is split. The hook checks the staged version of each file, skips binary files, and on failure lists the files and explains how to split them. Git's no-verify commit option skips it once.",
+        "testStrategy": "Port tests/unit/githooks/check-file-size.test.ts from taskgraph-ai to node:test as test/check-file-size.test.js, so npm test covers findOversized and isIgnored. Then by hand: staging a 21 KB text file blocks the commit and names the file, and a commit that changes .taskgraph/tasks/tasks.json goes through.",
+        "status": "pending",
+        "dependencies": [],
+        "priority": "medium",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "npm install sets core.hooksPath to .githooks",
+            "checked": false
+          },
+          {
+            "text": "A commit that stages a text file over 5,000 tokens fails and names the file",
+            "checked": false
+          },
+          {
+            "text": "Commits that change .taskgraph/tasks/tasks.json, lockfiles or binary files are not blocked",
+            "checked": false
+          },
+          {
+            "text": "The check reads the staged version of each file, not the working tree",
+            "checked": false
+          }
+        ],
+        "createdAt": "2026-12-07T20:02:20.283Z",
+        "metadata": {
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 14,
+            "url": "https://github.com/stephennmiller/tidemark/issues/14",
+            "syncedAt": "2026-12-07T20:02:29.613Z",
+            "lastPushedStatus": "pending",
+            "bodyHash": "8ba89211116d37e9b82866e97eadc038e5ed4153b9ca4fded4aa3a57418db0bf",
+            "includeDetails": true
+          }
+        },
+        "updatedAt": "2026-12-07T20:02:29.619Z"
       }
     ],
     "metadata": {
@@ -773,13 +815,13 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-07T20:00:47.776Z",
-      "taskCount": 11,
+      "lastModified": "2026-12-07T20:02:29.619Z",
+      "taskCount": 12,
       "completedCount": 0,
       "tags": [
         "master"
       ],
-      "highestId": 11
+      "highestId": 12
     }
   }
 }
