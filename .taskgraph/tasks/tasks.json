@@ -759,7 +759,9 @@
         "details": "Copy .githooks/check-file-size.mjs and .githooks/install.mjs from github.com/stephennmiller/taskgraph-ai (main) into .githooks/. Add .githooks/pre-commit: #!/bin/sh, set -eu, cd \"$(git rev-parse --show-toplevel)\", exec node .githooks/check-file-size.mjs. Make it executable (chmod +x .githooks/pre-commit). Add \"prepare\": \"node .githooks/install.mjs\" to the package.json scripts, so npm install sets core.hooksPath to .githooks (or run git config core.hooksPath .githooks). Adapt the copies: empty LEGACY_OVERSIZED, whose three entries are taskgraph-ai paths (no tidemark file is over the limit today); drop the evals/baseline.json pattern; reword the install.mjs message about a pre-push format check, which tidemark does not have. Keep the /^\\.taskgraph\\/tasks\\// pattern: tasks.json is already 39 KB (about 9,900 tokens) and changes in most commits. Tuning: MAX_TOKENS sets the limit, IGNORED_PATTERNS skips lockfiles, generated output, media and similar, and LEGACY_OVERSIZED lists exact paths of existing big files until each is split. The hook checks the staged version of each file, skips binary files, and on failure lists the files and explains how to split them. Git's no-verify commit option skips it once.",
         "testStrategy": "Port tests/unit/githooks/check-file-size.test.ts from taskgraph-ai to node:test as test/check-file-size.test.js, so npm test covers findOversized and isIgnored. Then by hand: staging a 21 KB text file blocks the commit and names the file, and a commit that changes .taskgraph/tasks/tasks.json goes through.",
         "status": "pending",
-        "dependencies": [],
+        "dependencies": [
+          "1"
+        ],
         "priority": "medium",
         "subtasks": [],
         "acceptanceCriteria": [
@@ -786,13 +788,13 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 14,
             "url": "https://github.com/stephennmiller/tidemark/issues/14",
-            "syncedAt": "2026-12-07T20:02:29.613Z",
+            "syncedAt": "2026-12-07T20:09:07.163Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "8ba89211116d37e9b82866e97eadc038e5ed4153b9ca4fded4aa3a57418db0bf",
+            "bodyHash": "64849794daa8d0a062c8d65395e1cbf7833d426fbe6fdd243a84bae89af09dc0",
             "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-07T20:02:29.619Z"
+        "updatedAt": "2026-12-07T20:09:07.168Z"
       }
     ],
     "metadata": {
@@ -815,7 +817,7 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-07T20:02:29.619Z",
+      "lastModified": "2026-12-07T20:09:07.169Z",
       "taskCount": 12,
       "completedCount": 0,
       "tags": [
