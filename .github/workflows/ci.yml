@@ -23,4 +23,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      # node --test passes when its pattern matches no files, so renamed or moved tests would pass.
+      - name: Check that test files exist
+        run: find test -name '*.test.js' | grep -q . || { echo "::error::No files match test/**/*.test.js"; exit 1; }
       - run: npm test
