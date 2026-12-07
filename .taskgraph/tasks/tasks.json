@@ -75,7 +75,8 @@
         "testStrategy": "node --test tests that spawn or import bin/tidemark.js against fixture files/globs with no rules yet registered, asserting exit code 0 and empty stdout for a clean run, exit code 2 and a stderr message for a glob matching no files, and correct sorted file order for multiple files. Verify directory argument expands to *.md files.",
         "priority": "high",
         "dependencies": [
-          "1"
+          "1",
+          "9"
         ],
         "status": "pending",
         "acceptanceCriteria": [
@@ -132,20 +133,20 @@
         ],
         "complexity": 6,
         "metadata": {
-          "dependencySources": {
-            "1": "inferred"
-          },
           "github": {
             "repo": "stephennmiller/markdown-lint-checker",
             "issueNumber": 2,
             "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/2",
-            "syncedAt": "2026-12-06T21:13:40.448Z",
+            "syncedAt": "2026-12-06T21:38:22.503Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "c5c8c0bcbc34da07c51b82900dfce12fdcbf6ed8de3e2a0be0ec7fa8137c64cb",
+            "bodyHash": "fba1a5a882119517ae977e21f1be3f2e4fd213b8e69698270e574f8c080fc0d8",
             "assignee": "stephennmiller"
+          },
+          "dependencySources": {
+            "1": "inferred"
           }
         },
-        "updatedAt": "2026-12-06T21:13:40.450Z",
+        "updatedAt": "2026-12-06T21:38:22.504Z",
         "assignee": "stephennmiller"
       },
       {
@@ -627,6 +628,51 @@
         },
         "updatedAt": "2026-12-06T21:13:43.743Z",
         "assignee": "stephennmiller"
+      },
+      {
+        "id": "9",
+        "title": "Run the tests on every pull request",
+        "description": "Add a GitHub Actions workflow that runs npm test on Node.js 22 for every pull request to main and every push to main, so the branch ruleset can require it to pass before merging.",
+        "details": "Create .github/workflows/ci.yml. Triggers: pull_request targeting main, and push to main. One job named test on ubuntu-latest: actions/checkout, actions/setup-node with node-version 22, then npm test. No npm install step is needed while the project has no dependencies; add npm ci if that changes. Keep the job name stable, because the ruleset's required status check refers to it. After the first run on GitHub, add the test check under Require status checks in the main ruleset (Settings > Rules > Rulesets > main).",
+        "testStrategy": "",
+        "status": "pending",
+        "dependencies": [
+          "1"
+        ],
+        "priority": "high",
+        "subtasks": [],
+        "assignee": "stephennmiller",
+        "acceptanceCriteria": [
+          {
+            "text": "A pull request to main runs npm test on Node.js 22 and shows the result as a check named test",
+            "checked": false
+          },
+          {
+            "text": "A failing test makes the check fail",
+            "checked": false
+          },
+          {
+            "text": "Pushes to main also run the workflow",
+            "checked": false
+          },
+          {
+            "text": "The main ruleset requires the test check to pass before merging",
+            "checked": false
+          }
+        ],
+        "createdAt": "2026-12-06T21:38:09.617Z",
+        "metadata": {
+          "github": {
+            "repo": "stephennmiller/markdown-lint-checker",
+            "issueNumber": 9,
+            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/9",
+            "syncedAt": "2026-12-06T21:38:21.182Z",
+            "lastPushedStatus": "pending",
+            "bodyHash": "283dc286ef43c3ef002078e6c309c4cf79dfb1bce0c38c5c266cd20cd1b161d5",
+            "assignee": "stephennmiller"
+          }
+        },
+        "updatedAt": "2026-12-06T21:38:21.185Z"
       }
     ],
     "metadata": {
@@ -649,13 +695,13 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-06T21:13:43.743Z",
-      "taskCount": 8,
+      "lastModified": "2026-12-06T21:38:22.504Z",
+      "taskCount": 9,
       "completedCount": 0,
       "tags": [
         "master"
       ],
-      "highestId": 8
+      "highestId": 9
     }
   }
 }
