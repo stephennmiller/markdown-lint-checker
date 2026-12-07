@@ -55,16 +55,17 @@
         "complexity": 5,
         "metadata": {
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 1,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/1",
-            "syncedAt": "2026-12-06T21:13:37.974Z",
-            "lastPushedStatus": "pending",
-            "bodyHash": "7d7960d275ea271d678b2b6be8dad96906381ec248e2fbdcfb75f489b3d72f00",
-            "assignee": "stephennmiller"
+            "url": "https://github.com/stephennmiller/tidemark/issues/1",
+            "syncedAt": "2026-12-07T20:07:25.086Z",
+            "lastPushedStatus": "review",
+            "bodyHash": "3c8c2d11b59c527a66fa7e819d8f48ec9a518f7ed7392fbda90a1af2f952f5d6",
+            "assignee": "stephennmiller",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-07T19:58:22.954Z",
+        "updatedAt": "2026-12-07T20:07:25.088Z",
         "assignee": "stephennmiller"
       },
       {
@@ -695,7 +696,7 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-07T19:58:22.954Z",
+      "lastModified": "2026-12-07T20:07:25.088Z",
       "taskCount": 9,
       "completedCount": 0,
       "tags": [
