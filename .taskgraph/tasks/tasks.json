@@ -836,6 +836,38 @@
         },
         "createdAt": "2026-12-07T20:34:21.696Z",
         "updatedAt": "2026-12-07T20:34:34.170Z"
+      },
+      {
+        "id": "14",
+        "title": "End list items where CommonMark does",
+        "description": "Two list gaps remain in parse.js after the fence-indent fix in #15. First, a fence inside a list item does not end when the item ends. In \"- a\\n\\n  ```\\n  x\\nb\\n# h\", CommonMark ends the item, and the fence with it, at b, but parse.js tags b and # h as code, so the rules miss them. Second, a line that continues a list item's text without being indented (a lazy continuation line) ends the list early. In \"1. a\\nwrap\\n    ```\\n   # x\\n    ```\", the fence belongs to the list item in CommonMark, but parse.js reads it as indented code and tags \"   # x\" as a heading, which --fix could rewrite. The second case turned up in 1 of 40,000 random documents compared with commonmark.js. Found while fixing the re-review of task 1 (#15). Both are rare, so this waits until after v1.",
+        "details": "In parseDocument, while a fence is open with a margin above 0, a non-blank line indented less than that margin ends the list item: close the fence, pop the list items deeper than the line, and tag the line as if no fence were open. For lazy continuation, keep the list items open when an unindented line continues a paragraph: the previous line is text inside an item, and this line would be text too. A line that starts a new block (heading, fence, list item, thematic break) or follows a blank line still ends the list. Update the shortcut comment in tag() to match.",
+        "testStrategy": "Unit tests in test/parse.test.js: \"- a\\n\\n  ```\\n  x\\nb\\n# h\" is tagged list-item, blank, fence-open, code, text, heading; \"1. a\\nwrap\\n    ```\\n   # x\\n    ```\" is tagged text, text, fence-open, code, fence-close; \"- a\\n\\nb\\n\\n    - c\" still ends the list at b. Rerun the commonmark.js comparison from #15 against the previous parser and check that no document gets worse.",
+        "status": "deferred",
+        "dependencies": [],
+        "priority": "low",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "A fence inside a list item ends at the first non-blank line indented less than the item content column",
+            "checked": false
+          },
+          {
+            "text": "An unindented line that continues a list item paragraph keeps the list open",
+            "checked": false
+          },
+          {
+            "text": "A commonmark.js comparison against the previous parser shows no document getting worse",
+            "checked": false
+          }
+        ],
+        "metadata": {
+          "taskLinks": {
+            "1": "discovered-from"
+          }
+        },
+        "createdAt": "2026-12-07T20:51:26.228Z",
+        "updatedAt": "2026-12-07T20:51:29.424Z"
       }
     ],
     "metadata": {
@@ -858,13 +890,13 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-07T20:34:34.171Z",
-      "taskCount": 13,
+      "lastModified": "2026-12-07T20:51:29.424Z",
+      "taskCount": 14,
       "completedCount": 0,
       "tags": [
         "master"
       ],
-      "highestId": 13
+      "highestId": 14
     }
   }
 }
