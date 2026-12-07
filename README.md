@@ -94,3 +94,7 @@ taskgraph github push --include-details # sync the issues
   implementation notes.
 - Keep the `taskgraph:*` labels on the issues. taskgraph uses them to find and
   sync its issues.
+
+## License
+
+[MIT](LICENSE)
