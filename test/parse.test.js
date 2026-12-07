@@ -48,7 +48,7 @@ test('list items carry their marker and indent', () => {
   assert.equal(first('* b').marker, '*');
   assert.equal(first('+ c').marker, '+');
   assert.equal(first('  - nested').indent, 2);
-  assert.equal(first('\t-\ttab').indent, 1);
+  assert.equal(parseDocument('- a\n\t-\ttab')[1].indent, 1);
 });
 
 test('lines that only look like list items are text', () => {
@@ -89,6 +89,35 @@ test('a fence indented under a list item still protects its code', () => {
     kinds('- step\n\n    ```sh\n    * not a list item\n    ```'),
     ['list-item', 'blank', 'fence-open', 'code', 'fence-close'],
   );
+});
+
+test('lines indented four or more columns outside a list are text, like an indented code block', () => {
+  assert.deepEqual(
+    kinds('Example:\n\n    - foo\n\t* bar\n    ~~~\n\n# after'),
+    ['text', 'blank', 'text', 'text', 'text', 'blank', 'heading'],
+  );
+});
+
+test('a list item nested four columns deep is still a list item', () => {
+  assert.deepEqual(kinds('- a\n    - b'), ['list-item', 'list-item']);
+});
+
+test('a fence indented under a numbered list item is still a fence', () => {
+  assert.deepEqual(
+    kinds('1. step\n\n    ```sh\n    * not a list item\n    ```'),
+    ['text', 'blank', 'fence-open', 'code', 'fence-close'],
+  );
+});
+
+test('a list ends at the next unindented line', () => {
+  assert.deepEqual(kinds('- a\n\nParagraph\n\n    - code'), ['list-item', 'blank', 'text', 'blank', 'text']);
+});
+
+test('a byte order mark does not hide the kind of the first line', () => {
+  assert.deepEqual(first('﻿# T'), { content: '﻿# T', ending: '', kind: 'heading', level: 1 });
+  const item = first('﻿- a');
+  assert.equal(item.content[item.indent], '-');
+  assert.deepEqual(kinds('﻿```\n# x\n```'), ['fence-open', 'code', 'fence-close']);
 });
 
 test('a file with Windows line endings is tagged the same and keeps its \\r\\n endings', () => {
