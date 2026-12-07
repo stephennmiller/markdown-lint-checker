@@ -76,6 +76,12 @@ test('a fence line with an info string does not close a fence', () => {
   assert.deepEqual(kinds('```\n```js\n```'), ['fence-open', 'code', 'fence-close']);
 });
 
+test('a closing fence indented four or more columns past its opener is code', () => {
+  assert.deepEqual(kinds('```\nx\n    ```\n# y\n```'), ['fence-open', 'code', 'code', 'code', 'fence-close']);
+  assert.deepEqual(kinds('```\n\t```\n```'), ['fence-open', 'code', 'fence-close']);
+  assert.deepEqual(kinds('```\n   ```\n# y'), ['fence-open', 'fence-close', 'heading']);
+});
+
 test('an unclosed fence runs to the end of the file', () => {
   assert.deepEqual(kinds('~~~\n# h\n- x'), ['fence-open', 'code', 'code']);
 });
@@ -107,6 +113,11 @@ test('a fence indented under a numbered list item is still a fence', () => {
     kinds('1. step\n\n    ```sh\n    * not a list item\n    ```'),
     ['text', 'blank', 'fence-open', 'code', 'fence-close'],
   );
+});
+
+test('a numbered line inside indented code does not start a list', () => {
+  assert.deepEqual(kinds('Example:\n\n    1. step\n    - foo'), ['text', 'blank', 'text', 'text']);
+  assert.deepEqual(kinds('Example:\n\n 1. step\n    - nested'), ['text', 'blank', 'text', 'list-item']);
 });
 
 test('a list ends at the next unindented line', () => {
