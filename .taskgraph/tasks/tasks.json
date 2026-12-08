@@ -71,7 +71,7 @@
       {
         "title": "Run lint rules from the command line",
         "description": "Implement src/engine.js (rule registry, check-and-sort), bin/tidemark.js (CLI entry point with glob expansion via fs.glob and directory handling), src/report.js (text output), and src/config.js (defaults only) so `node bin/tidemark.js <glob>` runs end to end with zero rules registered, printing nothing and exiting 0.",
-        "status": "review",
+        "status": "done",
         "priority": "high",
         "dependencies": [
           "1",
@@ -147,7 +147,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-08T02:38:50.793Z",
+        "updatedAt": "2026-12-08T12:25:33.747Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "2"
       },
