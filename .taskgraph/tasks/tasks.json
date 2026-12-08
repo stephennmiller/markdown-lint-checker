@@ -9,7 +9,7 @@
         "testStrategy": "node --test unit tests for src/parse.js covering: blank lines, ATX headings level 1-6, list items with each marker type and indentation, backtick and tilde fences with/without info strings, text inside fences not tagged as heading/list-item, and preservation of \\n vs \\r\\n endings including a Windows-line-ending fixture.",
         "priority": "high",
         "dependencies": [],
-        "status": "review",
+        "status": "done",
         "acceptanceCriteria": [
           {
             "text": "npm test runs via node --test with zero existing tests passing trivially",
@@ -58,14 +58,14 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 1,
             "url": "https://github.com/stephennmiller/tidemark/issues/1",
-            "syncedAt": "2026-12-07T20:07:25.086Z",
-            "lastPushedStatus": "review",
-            "bodyHash": "3c8c2d11b59c527a66fa7e819d8f48ec9a518f7ed7392fbda90a1af2f952f5d6",
+            "syncedAt": "2026-12-07T21:51:11.607Z",
+            "lastPushedStatus": "done",
+            "bodyHash": "c88f203ada26200270d9281fa6ce54c8f4176447f49688f7cca206491a81193c",
             "assignee": "stephennmiller",
             "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-07T20:20:43.827Z",
+        "updatedAt": "2026-12-07T21:51:11.616Z",
         "assignee": "stephennmiller"
       },
       {
@@ -135,19 +135,20 @@
         "complexity": 6,
         "metadata": {
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 2,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/2",
-            "syncedAt": "2026-12-06T21:38:22.503Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/2",
+            "syncedAt": "2026-12-08T01:27:58.758Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "fba1a5a882119517ae977e21f1be3f2e4fd213b8e69698270e574f8c080fc0d8",
-            "assignee": "stephennmiller"
+            "bodyHash": "213e08cc4530ebb9853a0d164013de86f15769519c2003547fc3897df6826dc1",
+            "assignee": "stephennmiller",
+            "includeDetails": true
           },
           "dependencySources": {
             "1": "inferred"
           }
         },
-        "updatedAt": "2026-12-06T21:38:22.504Z",
+        "updatedAt": "2026-12-08T01:27:58.760Z",
         "assignee": "stephennmiller"
       },
       {
@@ -224,23 +225,24 @@
             "2": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 3,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/3",
-            "syncedAt": "2026-12-06T20:10:19.625Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/3",
+            "syncedAt": "2026-12-08T01:28:01.471Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "8c973911106b684ca7ff090107fad93cc6c686538f8225ea8eecdec98d2daa53",
-            "assignee": "wilsonthebaptiste"
+            "bodyHash": "48535fa4b2e4fddf6ad2d7938c3709fb43ea6abfe4816b72cb83b6ff816994cb",
+            "assignee": "wilsonthebaptiste",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T20:10:19.627Z",
+        "updatedAt": "2026-12-08T01:28:01.473Z",
         "assignee": "wilsonthebaptiste"
       },
       {
         "id": "4",
         "title": "Find and fix trailing spaces and extra blank lines",
         "description": "Implement src/rules/trailing-space.js and src/rules/blank-lines.js (both fixable), and add the --fix flag to bin/tidemark.js so fixable rules rewrite files in place, preserving original line endings, and idempotently.",
-        "details": "trailing-space: check(doc) reports each line ending in spaces/tabs at the column of the first trailing whitespace character; fix(doc) returns lines with trailing whitespace stripped, endings preserved. blank-lines: check(doc) reports runs of two+ consecutive blank lines (once per run) and a file not ending in exactly one newline; fix(doc) collapses consecutive blank lines to one and normalizes the file to end with exactly one newline. CLI: add --fix parsing; when present, run only fixable rules' fix() to produce new content, write back to disk only if changed, byte-for-byte identical otherwise, then re-run check() on the fixed content and report only remaining problems (from any enabled rule, not just fixable ones). Ensure running --fix twice is idempotent (second run produces no changes).",
+        "details": "trailing-space: check(doc) reports each line ending in spaces/tabs at the column of the first trailing whitespace character; fix(doc) returns lines with trailing whitespace stripped, endings preserved. blank-lines: check(doc) reports runs of two+ consecutive blank lines (once per run) and a file not ending in exactly one newline; fix(doc) collapses consecutive blank lines to one and normalizes the file to end with exactly one newline. CLI: add --fix parsing; when present, run only fixable rules' fix() to produce new content, write back to disk only if changed, byte-for-byte identical otherwise, then re-run check() on the fixed content and report only remaining problems (from any enabled rule, not just fixable ones). Ensure running --fix twice is idempotent (second run produces no changes).\n<info added on 2026-12-07T20:00:35.364Z>\nHeads-up from task 1: parse.js keeps each line's own ending (\\n, \\r\\n, or none on a last line with no newline). When blank-lines --fix adds a missing final newline or drops extra ones, reuse the file's ending (the previous line's, else \\n) instead of always writing \\n, so a CRLF file stays CRLF (PRD criterion 15). Line 1's content can start with a byte order mark; keep it.\n</info added on 2026-12-07T20:00:35.364Z>",
         "testStrategy": "Unit tests for each rule's check/fix on in-memory docs, including \\r\\n fixtures to confirm endings are preserved. CLI integration test: copy a fixture to a temp file, run --fix, diff byte-for-byte against expected output, run --fix again and confirm no further changes (idempotency, PRD criterion 9). Cover PRD acceptance criteria 4, 8, 9, 15.",
         "priority": "high",
         "dependencies": [
@@ -315,16 +317,17 @@
             "2": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 4,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/4",
-            "syncedAt": "2026-12-06T20:10:20.847Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/4",
+            "syncedAt": "2026-12-08T01:28:04.143Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "880350763c3d5176717ca4b71bba0e7c3d8f75faa52c17dccea2972d78c96315",
-            "assignee": "wilsonthebaptiste"
+            "bodyHash": "6563a39482a143b76c4fcf53a5aa89224beec83f08fec35fcd98a6b06ece1d59",
+            "assignee": "wilsonthebaptiste",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T20:10:20.848Z",
+        "updatedAt": "2026-12-08T01:28:04.145Z",
         "assignee": "wilsonthebaptiste"
       },
       {
@@ -381,16 +384,17 @@
             "2": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 5,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/5",
-            "syncedAt": "2026-12-06T20:10:21.958Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/5",
+            "syncedAt": "2026-12-08T01:28:06.788Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "18fed56d2a6ece6dc20069906bfaaa50e0485e6945407d462e1f3e3cd758d05e",
-            "assignee": "wilsonthebaptiste"
+            "bodyHash": "aa63c63de33993f038079b2152befb52b143f4e2de4a04aa7a4aadefd7637034",
+            "assignee": "wilsonthebaptiste",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T20:10:21.958Z",
+        "updatedAt": "2026-12-08T01:28:06.790Z",
         "assignee": "wilsonthebaptiste"
       },
       {
@@ -465,16 +469,17 @@
             "4": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 6,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/6",
-            "syncedAt": "2026-12-06T20:10:23.145Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/6",
+            "syncedAt": "2026-12-08T01:28:09.379Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "f70dbc7dab217b3e94d2fbeafa6ab7421aaa980716bb5ecac1fa8fce4e240890",
-            "assignee": "wilsonthebaptiste"
+            "bodyHash": "66863e51e46fcc26b8e4f1c03a93bc5d28caecf479c69fcf4ea81150875ad178",
+            "assignee": "wilsonthebaptiste",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T20:10:23.147Z",
+        "updatedAt": "2026-12-08T01:28:09.380Z",
         "assignee": "wilsonthebaptiste"
       },
       {
@@ -552,16 +557,17 @@
             "6": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 7,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/7",
-            "syncedAt": "2026-12-06T21:13:42.168Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/7",
+            "syncedAt": "2026-12-08T01:28:12.011Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "eee236da3e1c874081876366efddd889893a1edec0bbb4b23dc5919d93176d06",
-            "assignee": "stephennmiller"
+            "bodyHash": "46cfb62e49ebc25401d68f4be517d39bdbc2ab81c6128ede6d90070aed59a5ae",
+            "assignee": "stephennmiller",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T21:13:42.169Z",
+        "updatedAt": "2026-12-08T01:28:12.013Z",
         "assignee": "stephennmiller"
       },
       {
@@ -618,25 +624,26 @@
             "7": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 8,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/8",
-            "syncedAt": "2026-12-06T21:13:43.741Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/8",
+            "syncedAt": "2026-12-08T01:28:14.537Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "3ad95d4b9e76828fa4199130608e6d50630471cf351a598e3618be557b373274",
-            "assignee": "stephennmiller"
+            "bodyHash": "071e039e73877f14304a1401cc3b15f020ef51f4498f16ef357856143fd9116e",
+            "assignee": "stephennmiller",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T21:13:43.743Z",
+        "updatedAt": "2026-12-08T01:28:14.538Z",
         "assignee": "stephennmiller"
       },
       {
         "id": "9",
         "title": "Run the tests on every pull request",
         "description": "Add a GitHub Actions workflow that runs npm test on Node.js 22 for every pull request to main and every push to main, so the branch ruleset can require it to pass before merging.",
-        "details": "Create .github/workflows/ci.yml. Triggers: pull_request targeting main, and push to main. One job named test on ubuntu-latest: actions/checkout, actions/setup-node with node-version 22, then npm test. No npm install step is needed while the project has no dependencies; add npm ci if that changes. Keep the job name stable, because the ruleset's required status check refers to it. After the first run on GitHub, add the test check under Require status checks in the main ruleset (Settings > Rules > Rulesets > main).\n<info added on 2026-12-07T21:57:26.747Z>\nAdded .github/workflows/ci.yml: job test on ubuntu-latest, actions/checkout@v7 and actions/setup-node@v7 (latest majors, checked against their releases), Node 22, then npm test. package-manager-cache is off because there is no lockfile, and the token is read-only (contents: read). actionlint passes; npm test exits 1 when a test fails, so the job fails.\n</info added on 2026-12-07T21:57:26.747Z>\n<info added on 2026-12-07T22:02:08.131Z>\nPinned actions/checkout and actions/setup-node to the commits of v7.0.1 and v7.2.0, with the version as a same-line comment, and added .github/dependabot.yml (github-actions, weekly) so Dependabot keeps the pins current. The repo already had Dependabot alerts and security updates on, but not version updates. Added the test check to the main ruleset as a required status check (GitHub Actions app, branches need not be up to date).\n</info added on 2026-12-07T22:02:08.131Z>\n<info added on 2026-12-07T22:04:34.625Z>\nRemoved package-manager-cache: false after review: setup-node only caches on its own when package.json names npm in packageManager or devEngines.packageManager, and tidemark has neither, so the line did nothing.\n</info added on 2026-12-07T22:04:34.625Z>\n<info added on 2026-12-07T22:09:30.510Z>\nAdded a CI step that fails when no file matches test/**/*.test.js, because node --test exits 0 when its pattern matches nothing (found in review at ce3c4d0). Node 22 has no flag for this. Checked the step under bash -e: passes on the repo and with tests in a subfolder, fails with the test renamed to .spec.js or test/ deleted.\n</info added on 2026-12-07T22:09:30.510Z>",
+        "details": "Create .github/workflows/ci.yml. Triggers: pull_request targeting main, and push to main. One job named test on ubuntu-latest: actions/checkout, actions/setup-node with node-version 22, then npm test. No npm install step is needed while the project has no dependencies; add npm ci if that changes. Keep the job name stable, because the ruleset's required status check refers to it. After the first run on GitHub, add the test check under Require status checks in the main ruleset (Settings > Rules > Rulesets > main).\n<info added on 2026-12-07T21:57:26.747Z>\nAdded .github/workflows/ci.yml: job test on ubuntu-latest, actions/checkout@v7 and actions/setup-node@v7 (latest majors, checked against their releases), Node 22, then npm test. package-manager-cache is off because there is no lockfile, and the token is read-only (contents: read). actionlint passes; npm test exits 1 when a test fails, so the job fails.\n</info added on 2026-12-07T21:57:26.747Z>\n<info added on 2026-12-07T22:02:08.131Z>\nPinned actions/checkout and actions/setup-node to the commits of v7.0.1 and v7.2.0, with the version as a same-line comment, and added .github/dependabot.yml (github-actions, weekly) so Dependabot keeps the pins current. The repo already had Dependabot alerts and security updates on, but not version updates. Added the test check to the main ruleset as a required status check (GitHub Actions app, branches need not be up to date).\n</info added on 2026-12-07T22:02:08.131Z>\n<info added on 2026-12-07T22:04:34.625Z>\nRemoved package-manager-cache: false after review: setup-node only caches on its own when package.json names npm in packageManager or devEngines.packageManager, and tidemark has neither, so the line did nothing.\n</info added on 2026-12-07T22:04:34.625Z>\n<info added on 2026-12-07T22:09:30.510Z>\nAdded a CI step that fails when no file matches test/**/*.test.js, because node --test exits 0 when its pattern matches nothing (found in review at ce3c4d0). Node 22 has no flag for this. Checked the step under bash -e: passes on the repo and with tests in a subfolder, fails with the test renamed to .spec.js or test/ deleted.\n</info added on 2026-12-07T22:09:30.510Z>\n<info added on 2026-12-08T01:11:12.383Z>\nCriterion 2 is checked on the local result: npm test exits 1 when a test fails (a throwaway failing test in a scratch copy), and a non-zero exit fails the job. Not shown on GitHub with a failing PR. Criterion 3: merging #19 pushed 9a0c0ad to main, and the CI workflow ran on that push and passed.\n</info added on 2026-12-08T01:11:12.383Z>",
         "testStrategy": "",
-        "status": "review",
+        "status": "done",
         "dependencies": [
           "1"
         ],
@@ -650,11 +657,11 @@
           },
           {
             "text": "A failing test makes the check fail",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Pushes to main also run the workflow",
-            "checked": false
+            "checked": true
           },
           {
             "text": "The main ruleset requires the test check to pass before merging",
@@ -664,16 +671,221 @@
         "createdAt": "2026-12-06T21:38:09.617Z",
         "metadata": {
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 9,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/9",
-            "syncedAt": "2026-12-06T21:38:21.182Z",
-            "lastPushedStatus": "pending",
-            "bodyHash": "283dc286ef43c3ef002078e6c309c4cf79dfb1bce0c38c5c266cd20cd1b161d5",
-            "assignee": "stephennmiller"
+            "url": "https://github.com/stephennmiller/tidemark/issues/9",
+            "syncedAt": "2026-12-08T01:11:29.037Z",
+            "lastPushedStatus": "done",
+            "bodyHash": "5a837c9304e3ad2f1ebd913e1aabec7daa1723213b7f6a1f5dd070911ecac756",
+            "assignee": "stephennmiller",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-07T22:09:30.512Z"
+        "updatedAt": "2026-12-08T01:11:29.040Z"
+      },
+      {
+        "id": "10",
+        "title": "Skip YAML front matter when linting",
+        "description": "Many docs sites (Jekyll, Hugo, Docusaurus) start Markdown files with a YAML front matter block between --- lines. parse.js tags those lines as Markdown: a YAML comment such as \"# draft\" becomes a level-1 heading, and a YAML list entry such as \"- docs\" becomes a list item. So first-heading-h1 and heading-increment pass or fail for the wrong reason, and the front matter \"-\" becomes the marker list-marker enforces on the rest of the file. The PRD puts front matter out of scope for v1; this is a follow-up.",
+        "details": "In parse.js, when line 1 is exactly --- (after an optional byte order mark), tag every line up to and including the next line that is exactly --- or ... as a new kind, front-matter. If no closing line is found, the file has no front matter and nothing changes. heading-increment, first-heading-h1, list-marker and line-length then ignore these lines because they only look at their own kinds.",
+        "testStrategy": "Unit tests in test/parse.test.js: front matter holding \"# draft\" and \"- docs\" is tagged front-matter and the first body heading is still a heading; a --- line that is not line 1 stays text; an unclosed block leaves every line tagged as before.",
+        "status": "deferred",
+        "dependencies": [],
+        "priority": "low",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "Lines of a front matter block at the top of a file are tagged front-matter, not heading or list-item",
+            "checked": false
+          },
+          {
+            "text": "A --- line anywhere but line 1, or a block with no closing line, changes nothing",
+            "checked": false
+          }
+        ],
+        "metadata": {
+          "taskLinks": {
+            "1": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 12,
+            "url": "https://github.com/stephennmiller/tidemark/issues/12",
+            "syncedAt": "2026-12-07T20:00:46.462Z",
+            "lastPushedStatus": "deferred",
+            "bodyHash": "6c06973da585be4651fc6df2543f42d343e7e91d9680be3ef8e9a2b41b23e8d9",
+            "includeDetails": true
+          }
+        },
+        "createdAt": "2026-12-07T20:00:31.199Z",
+        "updatedAt": "2026-12-07T20:00:46.466Z"
+      },
+      {
+        "id": "11",
+        "title": "Skip Markdown inside HTML comments",
+        "description": "Lines inside a multi-line HTML comment are tagged as Markdown, so commented-out headings and lists are linted, and --fix can rewrite list markers inside the comment. Found in the code review of task 1. The PRD treats HTML blocks as text and puts HTML out of scope for v1; this is a follow-up.",
+        "details": "In parse.js, track comment state the way fence state is tracked: outside a fence, a line starting (after up to 3 spaces) with <!-- opens a comment that runs to the first line containing -->. Tag every line from the opener to the closer, inclusive, as a new kind, html-comment. A comment that opens and closes on one line changes only that line. An unclosed comment runs to the end of the file, like an unclosed fence. Inside a fence, <!-- stays code.",
+        "testStrategy": "Unit tests in test/parse.test.js: \"<!--\", \"# c\", \"- x\", \"-->\" are all tagged html-comment; a one-line comment followed by \"# h\" keeps the heading; \"<!--\" inside a fence stays code.",
+        "status": "deferred",
+        "dependencies": [],
+        "priority": "low",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "Lines inside a multi-line HTML comment are tagged html-comment, not heading or list-item",
+            "checked": false
+          },
+          {
+            "text": "A one-line comment does not change how the following lines are tagged",
+            "checked": false
+          },
+          {
+            "text": "<!-- inside a fenced code block is still code",
+            "checked": false
+          }
+        ],
+        "metadata": {
+          "taskLinks": {
+            "1": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 13,
+            "url": "https://github.com/stephennmiller/tidemark/issues/13",
+            "syncedAt": "2026-12-07T20:00:47.775Z",
+            "lastPushedStatus": "deferred",
+            "bodyHash": "2c225d14e7de57f9e3c1dfbcf8fe70b4ff6535622242fb81ba1c7622271f5430",
+            "includeDetails": true
+          }
+        },
+        "createdAt": "2026-12-07T20:00:31.278Z",
+        "updatedAt": "2026-12-07T20:00:47.776Z"
+      },
+      {
+        "id": "12",
+        "title": "Block commits that add files over 5,000 tokens",
+        "description": "Add the pre-commit hook from taskgraph-ai that rejects staged files over 5,000 tokens (bytes / 4, about 20 KB). Big files are hard for agents to read and edit, so the limit keeps the code in small files as the linter grows.",
+        "details": "Copy .githooks/check-file-size.mjs and .githooks/install.mjs from github.com/stephennmiller/taskgraph-ai (main) into .githooks/. Add .githooks/pre-commit: #!/bin/sh, set -eu, cd \"$(git rev-parse --show-toplevel)\", exec node .githooks/check-file-size.mjs. Make it executable (chmod +x .githooks/pre-commit). Add \"prepare\": \"node .githooks/install.mjs\" to the package.json scripts, so npm install sets core.hooksPath to .githooks (or run git config core.hooksPath .githooks). Adapt the copies: empty LEGACY_OVERSIZED, whose three entries are taskgraph-ai paths (no tidemark file is over the limit today); drop the evals/baseline.json pattern; reword the install.mjs message about a pre-push format check, which tidemark does not have. Keep the /^\\.taskgraph\\/tasks\\// pattern: tasks.json is already 39 KB (about 9,900 tokens) and changes in most commits. Tuning: MAX_TOKENS sets the limit, IGNORED_PATTERNS skips lockfiles, generated output, media and similar, and LEGACY_OVERSIZED lists exact paths of existing big files until each is split. The hook checks the staged version of each file, skips binary files, and on failure lists the files and explains how to split them. Git's no-verify commit option skips it once.",
+        "testStrategy": "Port tests/unit/githooks/check-file-size.test.ts from taskgraph-ai to node:test as test/check-file-size.test.js, so npm test covers findOversized and isIgnored. Then by hand: staging a 21 KB text file blocks the commit and names the file, and a commit that changes .taskgraph/tasks/tasks.json goes through.",
+        "status": "pending",
+        "dependencies": [
+          "1"
+        ],
+        "priority": "medium",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "npm install sets core.hooksPath to .githooks",
+            "checked": false
+          },
+          {
+            "text": "A commit that stages a text file over 5,000 tokens fails and names the file",
+            "checked": false
+          },
+          {
+            "text": "Commits that change .taskgraph/tasks/tasks.json, lockfiles or binary files are not blocked",
+            "checked": false
+          },
+          {
+            "text": "The check reads the staged version of each file, not the working tree",
+            "checked": false
+          }
+        ],
+        "createdAt": "2026-12-07T20:02:20.283Z",
+        "metadata": {
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 14,
+            "url": "https://github.com/stephennmiller/tidemark/issues/14",
+            "syncedAt": "2026-12-07T20:09:07.163Z",
+            "lastPushedStatus": "pending",
+            "bodyHash": "64849794daa8d0a062c8d65395e1cbf7833d426fbe6fdd243a84bae89af09dc0",
+            "includeDetails": true
+          }
+        },
+        "updatedAt": "2026-12-07T20:09:07.168Z"
+      },
+      {
+        "id": "13",
+        "title": "Recognize headings and fences inside blockquotes",
+        "description": "Every line inside a blockquote starts with >, so parse.js tags it as text, including a quoted fence (\"> ```\") and a quoted heading (\"> # h\"). The rules then miss headings and fences inside blockquotes, and once line-length exists it can flag long code lines inside a quoted fence, because only code lines are exempt. --fix rewrites nothing there, since text lines are left alone. Found in the third code review of task 1 (#15). The PRD does not say whether blockquotes are in scope, so this waits until after v1.",
+        "details": "In parse.js, strip a leading blockquote marker (up to 3 spaces, then >, then one optional space, repeated for nested quotes) before tagging, and track fence state inside the quote the same way as outside it. Keep content unchanged so --fix still writes each line back byte for byte, and count the stripped prefix in list-item indent so content[indent] is still the marker. A fence opened inside a blockquote ends when the blockquote ends.",
+        "testStrategy": "Unit tests in test/parse.test.js: \"> ```\", \"> # h\", \"> ```\" are tagged fence-open, code, fence-close; \"> # Title\" is a heading; \"> - item\" is a list item whose indent points at the marker; a blockquote that ends while its fence is open does not leave the lines after it tagged code.",
+        "status": "deferred",
+        "dependencies": [],
+        "priority": "low",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "Headings, list items and fences inside a blockquote get the same kinds as outside one",
+            "checked": false
+          },
+          {
+            "text": "Lines inside a fence inside a blockquote are tagged code",
+            "checked": false
+          },
+          {
+            "text": "A fence opened inside a blockquote ends when the blockquote ends",
+            "checked": false
+          }
+        ],
+        "metadata": {
+          "taskLinks": {
+            "1": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 17,
+            "url": "https://github.com/stephennmiller/tidemark/issues/17",
+            "syncedAt": "2026-12-07T20:34:34.160Z",
+            "lastPushedStatus": "deferred",
+            "bodyHash": "d9c3bba2f28ac4efac78226992c05f6ad4a8dae6baf94cc8a4f8f84cb835b288",
+            "includeDetails": true
+          }
+        },
+        "createdAt": "2026-12-07T20:34:21.696Z",
+        "updatedAt": "2026-12-07T20:34:34.170Z"
+      },
+      {
+        "id": "14",
+        "title": "End list items where CommonMark does",
+        "description": "Two list gaps remain in parse.js after the fence-indent fix in #15. First, a fence inside a list item does not end when the item ends. In \"- a\\n\\n  ```\\n  x\\nb\\n# h\", CommonMark ends the item, and the fence with it, at b, but parse.js tags b and # h as code, so the rules miss them. Second, a line that continues a list item's text without being indented (a lazy continuation line) ends the list early. In \"1. a\\nwrap\\n    ```\\n   # x\\n    ```\", the fence belongs to the list item in CommonMark, but parse.js reads it as indented code and tags \"   # x\" as a heading, which --fix could rewrite. The second case turned up in 1 of 40,000 random documents compared with commonmark.js. Found while fixing the re-review of task 1 (#15). Both are rare, so this waits until after v1.",
+        "details": "In parseDocument, while a fence is open with a margin above 0, a non-blank line indented less than that margin ends the list item: close the fence, pop the list items deeper than the line, and tag the line as if no fence were open. For lazy continuation, keep the list items open when an unindented line continues a paragraph: the previous line is text inside an item, and this line would be text too. A line that starts a new block (heading, fence, list item, thematic break) or follows a blank line still ends the list. Update the shortcut comment in tag() to match.",
+        "testStrategy": "Unit tests in test/parse.test.js: \"- a\\n\\n  ```\\n  x\\nb\\n# h\" is tagged list-item, blank, fence-open, code, text, heading; \"1. a\\nwrap\\n    ```\\n   # x\\n    ```\" is tagged text, text, fence-open, code, fence-close; \"- a\\n\\nb\\n\\n    - c\" still ends the list at b. Rerun the commonmark.js comparison from #15 against the previous parser and check that no document gets worse.",
+        "status": "deferred",
+        "dependencies": [],
+        "priority": "low",
+        "subtasks": [],
+        "acceptanceCriteria": [
+          {
+            "text": "A fence inside a list item ends at the first non-blank line indented less than the item content column",
+            "checked": false
+          },
+          {
+            "text": "An unindented line that continues a list item paragraph keeps the list open",
+            "checked": false
+          },
+          {
+            "text": "A commonmark.js comparison against the previous parser shows no document getting worse",
+            "checked": false
+          }
+        ],
+        "metadata": {
+          "taskLinks": {
+            "1": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 18,
+            "url": "https://github.com/stephennmiller/tidemark/issues/18",
+            "syncedAt": "2026-12-07T20:51:47.579Z",
+            "lastPushedStatus": "deferred",
+            "bodyHash": "481cc33b15de653ee326cc9138ddf322dcfbce6276e105063c0c7b71770f2f30",
+            "includeDetails": true
+          }
+        },
+        "createdAt": "2026-12-07T20:51:26.228Z",
+        "updatedAt": "2026-12-07T20:51:47.633Z"
       }
     ],
     "metadata": {
@@ -696,13 +908,13 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-07T22:09:30.512Z",
-      "taskCount": 9,
-      "completedCount": 0,
+      "lastModified": "2026-12-08T01:28:14.538Z",
+      "taskCount": 14,
+      "completedCount": 2,
       "tags": [
         "master"
       ],
-      "highestId": 9
+      "highestId": 14
     }
   }
 }
