@@ -16,9 +16,10 @@ node bin/tidemark.js "docs/**/*.md"
 node bin/tidemark.js --fix docs/
 ```
 
-A directory argument means every `*.md` file under it, except in hidden folders
-such as `.github`. Each problem prints as
-one line, sorted by file, then line, then column:
+A directory argument means every `*.md` file under it, except hidden files and
+anything in hidden folders such as `.github`. A file named twice, or through a
+symlink, is linted once. Each problem prints as one line, sorted by file, then
+line, then column:
 
 ```text
 docs/guide.md:12:41 trailing-space Trailing whitespace
@@ -34,8 +35,9 @@ docs/guide.md:12:41 trailing-space Trailing whitespace
 
 Exit status is `0` when no problems remain, `1` when some do, and `2` for a
 usage error such as an unknown option, an unknown rule, a bad config file or
-an argument that matches no files. It is also `2` when a file can't be read;
-the other files are still linted.
+an argument that matches no files. It is also `2` when a file or folder can't
+be read: an unreadable file is skipped and the others are still linted, while a
+folder that can't be listed stops the run.
 
 ## Rules
 
