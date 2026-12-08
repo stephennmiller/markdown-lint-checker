@@ -71,30 +71,30 @@
       {
         "title": "Run lint rules from the command line",
         "description": "Implement src/engine.js (rule registry, check-and-sort), bin/tidemark.js (CLI entry point with glob expansion via fs.glob and directory handling), src/report.js (text output), and src/config.js (defaults only) so `node bin/tidemark.js <glob>` runs end to end with zero rules registered, printing nothing and exiting 0.",
-        "status": "in-progress",
+        "status": "review",
         "priority": "high",
         "dependencies": [
           "1",
           "9"
         ],
-        "details": "src/engine.js: export a registry (Map or array) and a function to register rules ({id, description, check(doc, options), fix?}), plus a function runRules(doc, options, rules) that collects problems from each enabled rule's check(), then sorts them by line, then column, then rule id. src/config.js: define DEFAULTS (every rule on, lineLength 80) and a loadConfig(cwd, configPathOverride) that reads .tidemark.json or --config path if given, validates JSON and keys/rule ids against known rule ids (throws a usage error otherwise — rule ids list can start empty/stubbed and be filled in task 3+). bin/tidemark.js: parse argv for the <path-or-glob>... positional args (directory arg means every *.md file under it; otherwise use fs.glob for glob patterns), read each file, run parse + engine, format with report.js, print to stdout, write usage/file errors to stderr, and set process.exitCode (0 clean, 1 problems found, 2 usage error e.g. no files matched). src/report.js: implement the default text formatter `file:line:column rule-id message` with files in sorted order (JSON formatter added in task 7).",
+        "details": "src/engine.js: export a registry (Map or array) and a function to register rules ({id, description, check(doc, options), fix?}), plus a function runRules(doc, options, rules) that collects problems from each enabled rule's check(), then sorts them by line, then column, then rule id. src/config.js: define DEFAULTS (every rule on, lineLength 80) and a loadConfig(cwd, configPathOverride) that reads .tidemark.json or --config path if given, validates JSON and keys/rule ids against known rule ids (throws a usage error otherwise — rule ids list can start empty/stubbed and be filled in task 3+). bin/tidemark.js: parse argv for the <path-or-glob>... positional args (directory arg means every *.md file under it; otherwise use fs.glob for glob patterns), read each file, run parse + engine, format with report.js, print to stdout, write usage/file errors to stderr, and set process.exitCode (0 clean, 1 problems found, 2 usage error e.g. no files matched). src/report.js: implement the default text formatter `file:line:column rule-id message` with files in sorted order (JSON formatter added in task 7).\n<info added on 2026-12-08T02:38:39.573Z>\nBuilt src/engine.js (loadRules reads one rule per file from src/rules/ in file name order and rejects a rule without id, description or check, or with a duplicate id; runRules skips rules set to false in options.rules and sorts by line, column, rule id), src/files.js (findFiles: an existing path is taken literally, a directory means its *.md files outside hidden folders, anything else goes to fs.glob; folders are dropped; every argument must match a file or it is a UsageError), src/report.js (formatText), src/config.js (DEFAULTS and UsageError only; .tidemark.json stays with task 7) and bin/tidemark.js (parseArgs, exit 0/1/2; an unreadable file goes to stderr, the run continues and exits 2; a bug prints its stack and exits 2). 22 new tests, 48 in all; the CLI tests copy bin/ and src/ to a temp folder with a stand-in rule to see exit 1 end to end. 1,000 files of 202 lines take about 120 ms with no rules.\n</info added on 2026-12-08T02:38:39.573Z>",
         "testStrategy": "node --test tests that spawn or import bin/tidemark.js against fixture files/globs with no rules yet registered, asserting exit code 0 and empty stdout for a clean run, exit code 2 and a stderr message for a glob matching no files, and correct sorted file order for multiple files. Verify directory argument expands to *.md files.",
         "acceptanceCriteria": [
           {
             "text": "`node bin/tidemark.js <glob>` runs end to end and exits 0 with no output when no rules report problems",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A directory argument lints every *.md file under it",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A glob matching no files exits 2 with an error message on stderr",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Problems (once rules exist) are sorted by line, then column, then rule id",
-            "checked": false
+            "checked": true
           }
         ],
         "assignee": "stephennmiller",
@@ -104,9 +104,9 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 2,
             "url": "https://github.com/stephennmiller/tidemark/issues/2",
-            "syncedAt": "2026-12-08T02:32:48.518Z",
-            "lastPushedStatus": "in-progress",
-            "bodyHash": "8096ce79d4a947178cbaca729249639f5a3624feb71bd798d02ff6c4d90f37cd",
+            "syncedAt": "2026-12-08T02:38:50.786Z",
+            "lastPushedStatus": "review",
+            "bodyHash": "754e0f3ccc537e1ef6df6e84d1f34f7fd20d0441e616350a60861f85573e11b7",
             "assignee": "stephennmiller",
             "includeDetails": true
           },
@@ -147,7 +147,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-08T02:32:48.524Z",
+        "updatedAt": "2026-12-08T02:38:50.793Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "2"
       },
