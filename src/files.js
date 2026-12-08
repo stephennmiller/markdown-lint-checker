@@ -28,6 +28,5 @@ export async function findFiles(patterns, cwd = process.cwd()) {
     if (matched.length === 0) throw new UsageError(`no files match ${pattern}`);
     for (const file of matched) files.add(file);
   }
-  // Code-unit order, so the output is the same whatever the machine's locale.
   return [...files].sort();
 }
