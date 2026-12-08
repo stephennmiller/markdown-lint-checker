@@ -16,8 +16,10 @@ node bin/tidemark.js "docs/**/*.md"
 node bin/tidemark.js --fix docs/
 ```
 
-A directory argument means every `*.md` file under it. Each problem prints as
-one line, sorted by file, then line, then column:
+A directory argument means every `*.md` file under it, except hidden files and
+anything in hidden folders such as `.github`. A file named twice, or through a
+symlink, is linted once. Each problem prints as one line, sorted by file, then
+line, then column:
 
 ```text
 docs/guide.md:12:41 trailing-space Trailing whitespace
@@ -33,7 +35,9 @@ docs/guide.md:12:41 trailing-space Trailing whitespace
 
 Exit status is `0` when no problems remain, `1` when some do, and `2` for a
 usage error such as an unknown option, an unknown rule, a bad config file or
-no matching files.
+an argument that matches no files. It is also `2` when a file or folder can't
+be read: an unreadable file is skipped and the others are still linted, while a
+folder that can't be listed stops the run.
 
 ## Rules
 
@@ -76,8 +80,8 @@ The code is split into four layers, each depending only on the ones before it:
 - `src/parse.js` reads a file into lines, each tagged with its kind.
 - `src/engine.js` runs the enabled rules and sorts their problems.
 - `src/rules/` holds one file per rule.
-- `src/config.js`, `src/report.js` and `bin/tidemark.js` load settings, format
-  the output and run the CLI.
+- `src/config.js`, `src/files.js`, `src/report.js` and `bin/tidemark.js` load
+  settings, find the files to lint, format the output and run the CLI.
 
 ## Planning
 

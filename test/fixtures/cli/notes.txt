@@ -1,0 +1,3 @@
+# Notes
+
+Not Markdown by name, linted only when named.
