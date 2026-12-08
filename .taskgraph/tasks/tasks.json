@@ -634,9 +634,9 @@
         "id": "9",
         "title": "Run the tests on every pull request",
         "description": "Add a GitHub Actions workflow that runs npm test on Node.js 22 for every pull request to main and every push to main, so the branch ruleset can require it to pass before merging.",
-        "details": "Create .github/workflows/ci.yml. Triggers: pull_request targeting main, and push to main. One job named test on ubuntu-latest: actions/checkout, actions/setup-node with node-version 22, then npm test. No npm install step is needed while the project has no dependencies; add npm ci if that changes. Keep the job name stable, because the ruleset's required status check refers to it. After the first run on GitHub, add the test check under Require status checks in the main ruleset (Settings > Rules > Rulesets > main).",
+        "details": "Create .github/workflows/ci.yml. Triggers: pull_request targeting main, and push to main. One job named test on ubuntu-latest: actions/checkout, actions/setup-node with node-version 22, then npm test. No npm install step is needed while the project has no dependencies; add npm ci if that changes. Keep the job name stable, because the ruleset's required status check refers to it. After the first run on GitHub, add the test check under Require status checks in the main ruleset (Settings > Rules > Rulesets > main).\n<info added on 2026-12-07T21:57:26.747Z>\nAdded .github/workflows/ci.yml: job test on ubuntu-latest, actions/checkout@v7 and actions/setup-node@v7 (latest majors, checked against their releases), Node 22, then npm test. package-manager-cache is off because there is no lockfile, and the token is read-only (contents: read). actionlint passes; npm test exits 1 when a test fails, so the job fails.\n</info added on 2026-12-07T21:57:26.747Z>\n<info added on 2026-12-07T22:02:08.131Z>\nPinned actions/checkout and actions/setup-node to the commits of v7.0.1 and v7.2.0, with the version as a same-line comment, and added .github/dependabot.yml (github-actions, weekly) so Dependabot keeps the pins current. The repo already had Dependabot alerts and security updates on, but not version updates. Added the test check to the main ruleset as a required status check (GitHub Actions app, branches need not be up to date).\n</info added on 2026-12-07T22:02:08.131Z>\n<info added on 2026-12-07T22:04:34.625Z>\nRemoved package-manager-cache: false after review: setup-node only caches on its own when package.json names npm in packageManager or devEngines.packageManager, and tidemark has neither, so the line did nothing.\n</info added on 2026-12-07T22:04:34.625Z>\n<info added on 2026-12-07T22:09:30.510Z>\nAdded a CI step that fails when no file matches test/**/*.test.js, because node --test exits 0 when its pattern matches nothing (found in review at ce3c4d0). Node 22 has no flag for this. Checked the step under bash -e: passes on the repo and with tests in a subfolder, fails with the test renamed to .spec.js or test/ deleted.\n</info added on 2026-12-07T22:09:30.510Z>",
         "testStrategy": "",
-        "status": "pending",
+        "status": "review",
         "dependencies": [
           "1"
         ],
@@ -646,7 +646,7 @@
         "acceptanceCriteria": [
           {
             "text": "A pull request to main runs npm test on Node.js 22 and shows the result as a check named test",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A failing test makes the check fail",
@@ -658,7 +658,7 @@
           },
           {
             "text": "The main ruleset requires the test check to pass before merging",
-            "checked": false
+            "checked": true
           }
         ],
         "createdAt": "2026-12-06T21:38:09.617Z",
@@ -673,7 +673,7 @@
             "assignee": "stephennmiller"
           }
         },
-        "updatedAt": "2026-12-06T21:38:21.185Z"
+        "updatedAt": "2026-12-07T22:09:30.512Z"
       }
     ],
     "metadata": {
@@ -696,7 +696,7 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-07T20:20:43.828Z",
+      "lastModified": "2026-12-07T22:09:30.512Z",
       "taskCount": 9,
       "completedCount": 0,
       "tags": [
