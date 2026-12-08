@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # The main ruleset requires this check by name, so keep the job ID "test".
+  test:
+    runs-on: ubuntu-latest
+    # A hung test would otherwise hold the required check for GitHub's 6-hour default.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Nothing here pushes, so don't leave the token in .git/config.
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # node --test passes when its pattern matches no files, so renamed or moved tests would pass.
+      - name: Check that test files exist
+        run: find test -name '*.test.js' | grep -q . || { echo "::error::No files match test/**/*.test.js"; exit 1; }
+      - run: npm test
