@@ -95,11 +95,23 @@ taskgraph init --merge-driver
 Day to day:
 
 ```sh
+taskgraph github pull --yes             # first: record issues closed on GitHub
 taskgraph next                          # what to work on now
 taskgraph set-status 3 in-progress      # update a task
-taskgraph github push --include-details # sync the issues
+taskgraph github push --include-details # sync the issues and the board
 ```
 
+- Start each task's branch with `taskgraph github pull --yes`, and pull before
+  every push. A merged pull request closes its issue through `Closes #N`; pull
+  then marks that task done, and the change goes in with your next commit. A
+  push before the pull would move the closed issue's board card back.
+- Don't set a task to `done` yourself: pushing `done` closes its issue while the
+  pull request is still open. Set it to `review` when you open the pull request
+  and let the merge close it.
+- Push once more right after opening a pull request. The board's "Pull request
+  linked to issue" workflow moves the issue back to In progress.
+- Add new tasks on one branch at a time. Two branches that both add tasks give
+  them the same numbers.
 - Change task titles, descriptions, assignees and priorities with taskgraph,
   not on GitHub: a push overwrites them.
 - Always push with `--include-details`. Without it the issues lose their
