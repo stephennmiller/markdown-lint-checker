@@ -135,19 +135,20 @@
         "complexity": 6,
         "metadata": {
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 2,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/2",
-            "syncedAt": "2026-12-06T21:38:22.503Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/2",
+            "syncedAt": "2026-12-08T01:27:58.758Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "fba1a5a882119517ae977e21f1be3f2e4fd213b8e69698270e574f8c080fc0d8",
-            "assignee": "stephennmiller"
+            "bodyHash": "213e08cc4530ebb9853a0d164013de86f15769519c2003547fc3897df6826dc1",
+            "assignee": "stephennmiller",
+            "includeDetails": true
           },
           "dependencySources": {
             "1": "inferred"
           }
         },
-        "updatedAt": "2026-12-06T21:38:22.504Z",
+        "updatedAt": "2026-12-08T01:27:58.760Z",
         "assignee": "stephennmiller"
       },
       {
@@ -224,16 +225,17 @@
             "2": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 3,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/3",
-            "syncedAt": "2026-12-06T20:10:19.625Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/3",
+            "syncedAt": "2026-12-08T01:28:01.471Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "8c973911106b684ca7ff090107fad93cc6c686538f8225ea8eecdec98d2daa53",
-            "assignee": "wilsonthebaptiste"
+            "bodyHash": "48535fa4b2e4fddf6ad2d7938c3709fb43ea6abfe4816b72cb83b6ff816994cb",
+            "assignee": "wilsonthebaptiste",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T20:10:19.627Z",
+        "updatedAt": "2026-12-08T01:28:01.473Z",
         "assignee": "wilsonthebaptiste"
       },
       {
@@ -315,16 +317,17 @@
             "2": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 4,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/4",
-            "syncedAt": "2026-12-06T20:10:20.847Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/4",
+            "syncedAt": "2026-12-08T01:28:04.143Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "880350763c3d5176717ca4b71bba0e7c3d8f75faa52c17dccea2972d78c96315",
-            "assignee": "wilsonthebaptiste"
+            "bodyHash": "6563a39482a143b76c4fcf53a5aa89224beec83f08fec35fcd98a6b06ece1d59",
+            "assignee": "wilsonthebaptiste",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-07T20:00:35.368Z",
+        "updatedAt": "2026-12-08T01:28:04.145Z",
         "assignee": "wilsonthebaptiste"
       },
       {
@@ -381,16 +384,17 @@
             "2": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 5,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/5",
-            "syncedAt": "2026-12-06T20:10:21.958Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/5",
+            "syncedAt": "2026-12-08T01:28:06.788Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "18fed56d2a6ece6dc20069906bfaaa50e0485e6945407d462e1f3e3cd758d05e",
-            "assignee": "wilsonthebaptiste"
+            "bodyHash": "aa63c63de33993f038079b2152befb52b143f4e2de4a04aa7a4aadefd7637034",
+            "assignee": "wilsonthebaptiste",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T20:10:21.958Z",
+        "updatedAt": "2026-12-08T01:28:06.790Z",
         "assignee": "wilsonthebaptiste"
       },
       {
@@ -465,16 +469,17 @@
             "4": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 6,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/6",
-            "syncedAt": "2026-12-06T20:10:23.145Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/6",
+            "syncedAt": "2026-12-08T01:28:09.379Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "f70dbc7dab217b3e94d2fbeafa6ab7421aaa980716bb5ecac1fa8fce4e240890",
-            "assignee": "wilsonthebaptiste"
+            "bodyHash": "66863e51e46fcc26b8e4f1c03a93bc5d28caecf479c69fcf4ea81150875ad178",
+            "assignee": "wilsonthebaptiste",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T20:10:23.147Z",
+        "updatedAt": "2026-12-08T01:28:09.380Z",
         "assignee": "wilsonthebaptiste"
       },
       {
@@ -552,16 +557,17 @@
             "6": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 7,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/7",
-            "syncedAt": "2026-12-06T21:13:42.168Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/7",
+            "syncedAt": "2026-12-08T01:28:12.011Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "eee236da3e1c874081876366efddd889893a1edec0bbb4b23dc5919d93176d06",
-            "assignee": "stephennmiller"
+            "bodyHash": "46cfb62e49ebc25401d68f4be517d39bdbc2ab81c6128ede6d90070aed59a5ae",
+            "assignee": "stephennmiller",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T21:13:42.169Z",
+        "updatedAt": "2026-12-08T01:28:12.013Z",
         "assignee": "stephennmiller"
       },
       {
@@ -618,16 +624,17 @@
             "7": "inferred"
           },
           "github": {
-            "repo": "stephennmiller/markdown-lint-checker",
+            "repo": "stephennmiller/tidemark",
             "issueNumber": 8,
-            "url": "https://github.com/stephennmiller/markdown-lint-checker/issues/8",
-            "syncedAt": "2026-12-06T21:13:43.741Z",
+            "url": "https://github.com/stephennmiller/tidemark/issues/8",
+            "syncedAt": "2026-12-08T01:28:14.537Z",
             "lastPushedStatus": "pending",
-            "bodyHash": "3ad95d4b9e76828fa4199130608e6d50630471cf351a598e3618be557b373274",
-            "assignee": "stephennmiller"
+            "bodyHash": "071e039e73877f14304a1401cc3b15f020ef51f4498f16ef357856143fd9116e",
+            "assignee": "stephennmiller",
+            "includeDetails": true
           }
         },
-        "updatedAt": "2026-12-06T21:13:43.743Z",
+        "updatedAt": "2026-12-08T01:28:14.538Z",
         "assignee": "stephennmiller"
       },
       {
@@ -901,7 +908,7 @@
         }
       },
       "version": "1.0.0",
-      "lastModified": "2026-12-08T01:11:29.040Z",
+      "lastModified": "2026-12-08T01:28:14.538Z",
       "taskCount": 14,
       "completedCount": 2,
       "tags": [

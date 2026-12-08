@@ -30,5 +30,19 @@
   "storage": {
     "type": "file",
     "operatingMode": "solo"
+  },
+  "github": {
+    "project": {
+      "owner": "stephennmiller",
+      "number": 5,
+      "priority": {
+        "options": {
+          "critical": "P0",
+          "high": "P0",
+          "medium": "P1",
+          "low": "P2"
+        }
+      }
+    }
   }
 }
