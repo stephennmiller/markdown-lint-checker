@@ -189,9 +189,9 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 3,
             "url": "https://github.com/stephennmiller/tidemark/issues/3",
-            "syncedAt": "2026-12-08T01:28:01.471Z",
-            "lastPushedStatus": "pending",
-            "bodyHash": "48535fa4b2e4fddf6ad2d7938c3709fb43ea6abfe4816b72cb83b6ff816994cb",
+            "syncedAt": "2026-12-09T03:19:29.666Z",
+            "lastPushedStatus": "review",
+            "bodyHash": "ead49d5e08807c2b6c327c3290c40b2f58e87b0d29798975f94ec339fe033ff4",
             "assignee": "wilsonthebaptiste",
             "includeDetails": true
           }
@@ -234,7 +234,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-09T03:17:34.160Z",
+        "updatedAt": "2026-12-09T03:19:29.680Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "3"
       },
