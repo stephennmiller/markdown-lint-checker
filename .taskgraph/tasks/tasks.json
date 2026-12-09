@@ -241,29 +241,29 @@
       {
         "title": "Find and fix trailing spaces and extra blank lines",
         "description": "Implement src/rules/trailing-space.js and src/rules/blank-lines.js (both fixable), and add the --fix flag to bin/tidemark.js so fixable rules rewrite files in place, preserving original line endings, and idempotently.",
-        "status": "pending",
+        "status": "in-progress",
         "priority": "high",
         "dependencies": [
           "2"
         ],
-        "details": "trailing-space: check(doc) reports each line ending in spaces/tabs at the column of the first trailing whitespace character; fix(doc) returns lines with trailing whitespace stripped, endings preserved. blank-lines: check(doc) reports runs of two+ consecutive blank lines (once per run) and a file not ending in exactly one newline; fix(doc) collapses consecutive blank lines to one and normalizes the file to end with exactly one newline. CLI: add --fix parsing; when present, run only fixable rules' fix() to produce new content, write back to disk only if changed, byte-for-byte identical otherwise, then re-run check() on the fixed content and report only remaining problems (from any enabled rule, not just fixable ones). Ensure running --fix twice is idempotent (second run produces no changes).\n<info added on 2026-12-07T20:00:35.364Z>\nHeads-up from task 1: parse.js keeps each line's own ending (\\n, \\r\\n, or none on a last line with no newline). When blank-lines --fix adds a missing final newline or drops extra ones, reuse the file's ending (the previous line's, else \\n) instead of always writing \\n, so a CRLF file stays CRLF (PRD criterion 15). Line 1's content can start with a byte order mark; keep it.\n</info added on 2026-12-07T20:00:35.364Z>",
+        "details": "trailing-space: check(doc) reports each line ending in spaces/tabs at the column of the first trailing whitespace character; fix(doc) returns lines with trailing whitespace stripped, endings preserved. blank-lines: check(doc) reports runs of two+ consecutive blank lines (once per run) and a file not ending in exactly one newline; fix(doc) collapses consecutive blank lines to one and normalizes the file to end with exactly one newline. CLI: add --fix parsing; when present, run only fixable rules' fix() to produce new content, write back to disk only if changed, byte-for-byte identical otherwise, then re-run check() on the fixed content and report only remaining problems (from any enabled rule, not just fixable ones). Ensure running --fix twice is idempotent (second run produces no changes).\n<info added on 2026-12-07T20:00:35.364Z>\nHeads-up from task 1: parse.js keeps each line's own ending (\\n, \\r\\n, or none on a last line with no newline). When blank-lines --fix adds a missing final newline or drops extra ones, reuse the file's ending (the previous line's, else \\n) instead of always writing \\n, so a CRLF file stays CRLF (PRD criterion 15). Line 1's content can start with a byte order mark; keep it.\n</info added on 2026-12-07T20:00:35.364Z>\n<info added on 2026-12-09T03:31:23.671Z>\nAdded src/rules/trailing-space.js and src/rules/blank-lines.js, fixText(text, options, rules) in src/engine.js, and --fix in bin/tidemark.js. fixText runs each enabled fixable rule in file order, re-parsing the text before each fix so it sees what the earlier fixes did. The CLI writes a file only when the fixed text differs (a clean file keeps its bytes and mtime), then lints the fixed text with every rule. A file --fix cannot write is reported on stderr, its original problems are still shown, and the run exits 2. trailing-space checks every line, code fences included (the PRD says no line). blank-lines leaves blank lines inside code fences alone; blank lines at the end of the file are reported once as the ending (File ends with N blank lines), not also as a run; a missing final newline takes the ending of the line before it, else \\n. Fixtures are in test/fixtures/fix/, each with a .fixed.md twin holding the exact bytes --fix should write. Trial merge with task 3: one-line import conflict in test/engine.test.js, otherwise all tests pass together.\n</info added on 2026-12-09T03:31:23.671Z>",
         "testStrategy": "Unit tests for each rule's check/fix on in-memory docs, including \\r\\n fixtures to confirm endings are preserved. CLI integration test: copy a fixture to a temp file, run --fix, diff byte-for-byte against expected output, run --fix again and confirm no further changes (idempotency, PRD criterion 9). Cover PRD acceptance criteria 4, 8, 9, 15.",
         "acceptanceCriteria": [
           {
             "text": "A line ending in two spaces reports trailing-space at the correct column; --fix removes the spaces and leaves the rest of the file byte-for-byte unchanged",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Three consecutive blank lines and a file ending in two newlines both report blank-lines; --fix collapses them",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Running --fix twice produces an identical file the second time",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A file with \\r\\n endings keeps \\r\\n endings after --fix",
-            "checked": false
+            "checked": true
           }
         ],
         "assignee": "wilsonthebaptiste",
@@ -326,7 +326,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-08T01:28:04.145Z",
+        "updatedAt": "2026-12-09T03:31:23.688Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "4"
       },

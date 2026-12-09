@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -78,3 +78,86 @@ test('a bug, such as a broken rule, exits 2 with the stack trace so it can be fo
   assert.equal(stdout, '');
   assert.match(stderr, /^Error: rule bug\n\s+at /);
 });
+
+// Each fixture has a .fixed.md twin holding the exact bytes --fix should write.
+// --fix runs on copies in a temp folder, so the fixtures stay as they are.
+const fixable = fileURLToPath(new URL('./fixtures/fix', import.meta.url));
+function copyOf(t, name) {
+  const dir = tempDir(t);
+  copyFileSync(join(fixable, name), join(dir, name));
+  return dir;
+}
+
+test('a line ending in spaces or a tab reports trailing-space at the first trailing character', () => {
+  assert.deepEqual(run(['trailing-space.md'], fixable), {
+    status: 1,
+    stdout: 'trailing-space.md:3:34 trailing-space Line ends in spaces or tabs\n'
+      + 'trailing-space.md:4:34 trailing-space Line ends in spaces or tabs\n',
+    stderr: '',
+  });
+});
+
+test('three blank lines in a row and a file ending in two newlines each report blank-lines', () => {
+  assert.deepEqual(run(['blank-lines.md'], fixable), {
+    status: 1,
+    stdout: 'blank-lines.md:5:1 blank-lines 3 blank lines in a row\nblank-lines.md:8:1 blank-lines File ends with 1 blank line\n',
+    stderr: '',
+  });
+});
+
+test('a file with \\r\\n endings is linted like one with \\n endings', () => {
+  assert.deepEqual(run(['crlf.md'], fixable), {
+    status: 1,
+    stdout: 'crlf.md:1:23 trailing-space Line ends in spaces or tabs\n'
+      + 'crlf.md:3:1 blank-lines 2 blank lines in a row\n'
+      + 'crlf.md:4:6 trailing-space Line ends in spaces or tabs\n'
+      + 'crlf.md:5:1 blank-lines File ends with 1 blank line\n',
+    stderr: '',
+  });
+});
+
+for (const name of ['trailing-space.md', 'blank-lines.md', 'crlf.md']) {
+  test(`--fix rewrites ${name} to exactly its .fixed.md twin, prints nothing and exits 0`, (t) => {
+    const dir = copyOf(t, name);
+    assert.deepEqual(run(['--fix', name], dir), { status: 0, stdout: '', stderr: '' });
+    assert.deepEqual(readFileSync(join(dir, name)), readFileSync(join(fixable, name.replace('.md', '.fixed.md'))));
+  });
+}
+
+test('running --fix a second time changes nothing and does not write the file', (t) => {
+  const dir = copyOf(t, 'crlf.md');
+  const file = join(dir, 'crlf.md');
+  run(['--fix', 'crlf.md'], dir);
+  const once = readFileSync(file);
+  const long = new Date('2001-01-01T00:00:00Z');
+  utimesSync(file, long, long);
+  assert.deepEqual(run(['--fix', 'crlf.md'], dir), { status: 0, stdout: '', stderr: '' });
+  assert.deepEqual(readFileSync(file), once);
+  assert.equal(statSync(file).mtimeMs, long.getTime());
+});
+
+test('--fix reports what is left from every rule, at its line in the fixed file, and exits 1', (t) => {
+  // The real fixable rules alongside a stand-in rule that --fix can't fix.
+  const bin = cliWithRule(t);
+  cpSync(new URL('../src/rules', import.meta.url), join(bin, '../../src/rules'), { recursive: true });
+  const dir = tempDir(t);
+  writeFileSync(join(dir, 'doc.md'), '# One  \n\n\n\n# Two\n');
+  assert.deepEqual(run(['--fix', 'doc.md'], dir, bin), {
+    status: 1,
+    stdout: 'doc.md:1:1 every-heading a heading\ndoc.md:3:1 every-heading a heading\n',
+    stderr: '',
+  });
+  assert.equal(readFileSync(join(dir, 'doc.md'), 'utf8'), '# One\n\n# Two\n');
+});
+
+test('a file --fix cannot write is reported on stderr, its problems are still shown, and the run exits 2',
+  { skip: process.getuid?.() === 0 && 'root can write any file' }, (t) => {
+    const dir = copyOf(t, 'trailing-space.md');
+    const file = join(dir, 'trailing-space.md');
+    chmodSync(file, 0o444);
+    const { status, stdout, stderr } = run(['--fix', 'trailing-space.md'], dir);
+    assert.equal(status, 2);
+    assert.match(stdout, /^trailing-space\.md:3:34 trailing-space /);
+    assert.match(stderr, /^tidemark: .*trailing-space\.md/);
+    assert.deepEqual(readFileSync(file), readFileSync(join(fixable, 'trailing-space.md')));
+  });
