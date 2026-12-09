@@ -886,6 +886,40 @@
         "updatedAt": "2026-12-07T20:51:47.633Z",
         "createdAt": "2026-12-07T20:51:26.228Z",
         "id": "14"
+      },
+      {
+        "title": "Do not let --fix damage files that are not valid UTF-8",
+        "description": "bin/tidemark.js reads each file as UTF-8, so bytes that are not valid UTF-8 become U+FFFD. If --fix then changes the file, it writes those replacement characters back, silently changing bytes no rule asked to change. Before writing, check that the text encodes back to the bytes that were read; if not, leave the file alone, print a warning on stderr naming the file, and decide whether the run exits 2. Test with a fixture holding an invalid byte and a trailing space.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "4": "discovered-from"
+          }
+        },
+        "subtasks": [],
+        "createdAt": "2026-12-09T04:04:56.944Z",
+        "id": "15"
+      },
+      {
+        "title": "Make the tests run and pass on Windows",
+        "description": "npm test finds 0 tests under cmd.exe, because the single quotes in the test script reach node --test literally; a quoting that works in both sh and cmd (or a node script) fixes it. Running node --test directly on Windows, 6 tests fail on main: path separators in files.test.js results (expected [v1]/x.md, got [v1]\\x.md), the symlink test, the unreadable folder and file tests (chmod does not stop reading on Windows), and the CLI tests that print nested paths. Decide whether Windows is supported; if so, print paths with / and skip the chmod and symlink tests where the OS cannot honor them, and consider a Windows job in CI.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "4": "discovered-from"
+          }
+        },
+        "subtasks": [],
+        "createdAt": "2026-12-09T04:04:58.680Z",
+        "id": "16"
       }
     ],
     "metadata": {
@@ -911,7 +945,7 @@
       "tags": [
         "master"
       ],
-      "highestId": 14
+      "highestId": 16
     }
   }
 }
