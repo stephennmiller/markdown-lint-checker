@@ -104,9 +104,9 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 2,
             "url": "https://github.com/stephennmiller/tidemark/issues/2",
-            "syncedAt": "2026-12-09T03:12:58.260Z",
+            "syncedAt": "2026-12-10T04:35:08.703Z",
             "lastPushedStatus": "done",
-            "bodyHash": "754e0f3ccc537e1ef6df6e84d1f34f7fd20d0441e616350a60861f85573e11b7",
+            "bodyHash": "116c5144f222620eb82caa45d80f8e87922782a9cf5351b9ddb917d7a0433bd7",
             "assignee": "stephennmiller",
             "includeDetails": true
           },
@@ -147,7 +147,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-09T03:12:58.289Z",
+        "updatedAt": "2026-12-10T04:35:08.710Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "2"
       },
@@ -241,7 +241,7 @@
       {
         "title": "Find and fix trailing spaces and extra blank lines",
         "description": "Implement src/rules/trailing-space.js and src/rules/blank-lines.js (both fixable), and add the --fix flag to bin/tidemark.js so fixable rules rewrite files in place, preserving original line endings, and idempotently.",
-        "status": "in-progress",
+        "status": "review",
         "priority": "high",
         "dependencies": [
           "2"
@@ -276,9 +276,9 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 4,
             "url": "https://github.com/stephennmiller/tidemark/issues/4",
-            "syncedAt": "2026-12-08T01:28:04.143Z",
-            "lastPushedStatus": "pending",
-            "bodyHash": "6563a39482a143b76c4fcf53a5aa89224beec83f08fec35fcd98a6b06ece1d59",
+            "syncedAt": "2026-12-10T04:35:10.703Z",
+            "lastPushedStatus": "review",
+            "bodyHash": "fa6c9862a6de617374fb678944b93071dad4e0885ff43a6b0496759a89da820e",
             "assignee": "wilsonthebaptiste",
             "includeDetails": true
           }
@@ -326,7 +326,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-09T03:31:23.688Z",
+        "updatedAt": "2026-12-10T04:35:10.710Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "4"
       },
@@ -789,6 +789,7 @@
             "checked": false
           }
         ],
+        "assignee": "stephennmiller",
         "metadata": {
           "github": {
             "repo": "stephennmiller/tidemark",
@@ -804,8 +805,7 @@
         "subtasks": [],
         "updatedAt": "2026-12-09T03:12:58.307Z",
         "createdAt": "2026-12-07T20:02:20.283Z",
-        "id": "12",
-        "assignee": "stephennmiller"
+        "id": "12"
       },
       {
         "title": "Recognize headings and fences inside blockquotes",
@@ -900,10 +900,19 @@
         "metadata": {
           "taskLinks": {
             "4": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 24,
+            "url": "https://github.com/stephennmiller/tidemark/issues/24",
+            "syncedAt": "2026-12-10T04:35:05.630Z",
+            "lastPushedStatus": "review",
+            "bodyHash": "c05cc74d092c6e20187b9a34fe91e2a9bd326c8bb3388f42fefea843de79f45e",
+            "includeDetails": true
           }
         },
         "subtasks": [],
-        "updatedAt": "2026-12-10T04:19:38.912Z",
+        "updatedAt": "2026-12-10T04:35:05.644Z",
         "createdAt": "2026-12-09T04:04:56.944Z",
         "id": "15"
       },
@@ -918,9 +927,19 @@
         "metadata": {
           "taskLinks": {
             "4": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 25,
+            "url": "https://github.com/stephennmiller/tidemark/issues/25",
+            "syncedAt": "2026-12-10T04:35:07.063Z",
+            "lastPushedStatus": "pending",
+            "bodyHash": "c81d3224c0e2a1b9df7814c34880622e10faf834461891a50b8e1b2c101f7d59",
+            "includeDetails": true
           }
         },
         "subtasks": [],
+        "updatedAt": "2026-12-10T04:35:07.070Z",
         "createdAt": "2026-12-09T04:04:58.680Z",
         "id": "16"
       }
