@@ -139,7 +139,7 @@ test('a file with \\r\\n endings is linted like one with \\n endings', () => {
   });
 });
 
-for (const name of ['trailing-space.md', 'blank-lines.md', 'crlf.md']) {
+for (const name of ['trailing-space.md', 'blank-lines.md', 'crlf.md', 'list-marker.md']) {
   test(`--fix rewrites ${name} to exactly its .fixed.md twin, prints nothing and exits 0`, (t) => {
     const dir = copyOf(t, name);
     assert.deepEqual(run(['--fix', name], dir), { status: 0, stdout: '', stderr: '' });
@@ -157,6 +157,30 @@ test('running --fix a second time changes nothing and does not write the file', 
   assert.deepEqual(run(['--fix', 'crlf.md'], dir), { status: 0, stdout: '', stderr: '' });
   assert.deepEqual(readFileSync(file), once);
   assert.equal(statSync(file).mtimeMs, long.getTime());
+});
+
+test('a list using - then * reports list-marker on each item that is not -, at its marker', () => {
+  assert.deepEqual(run(['list-marker.md'], fixable), {
+    status: 1,
+    stdout: 'list-marker.md:4:1 list-marker List marker is *, not -\n'
+      + 'list-marker.md:7:3 list-marker List marker is *, not -\n'
+      + 'list-marker.md:8:3 list-marker List marker is +, not -\n',
+    stderr: '',
+  });
+});
+
+// fence-language.md has a ## line in a fence before its # heading and a ###
+// line in a fence after it: read as headings, they would set off
+// first-heading-h1 and heading-increment.
+test('fences with no info string report fence-language, and # lines inside them are not headings to any rule', () => {
+  const fixtures = fileURLToPath(new URL('./fixtures', import.meta.url));
+  assert.deepEqual(run(['fence-language.md'], fixtures), {
+    status: 1,
+    stdout: 'fence-language.md:1:1 fence-language Code fence has no language\n'
+      + 'fence-language.md:9:1 fence-language Code fence has no language\n'
+      + 'fence-language.md:19:1 fence-language Code fence has no language\n',
+    stderr: '',
+  });
 });
 
 test('--fix reports what is left from every rule, at its line in the fixed file, and exits 1', (t) => {

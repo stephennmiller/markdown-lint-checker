@@ -400,14 +400,14 @@
       {
         "title": "Keep list markers consistent and require code fence languages",
         "description": "Implement src/rules/list-marker.js (fixable) enforcing a single unordered-list marker per file, and src/rules/fence-language.js enforcing an info string on every opening fence.",
-        "status": "pending",
+        "status": "in-progress",
         "priority": "medium",
         "dependencies": [
           "2",
           "3",
           "4"
         ],
-        "details": "list-marker: check(doc) scans list-item lines in order, remembers the marker of the first list item in the file, and reports any later list-item line using a different marker; fix(doc) rewrites the marker character of offending lines to match the first marker while preserving indent and text content. fence-language: check(doc) scans fence-open lines and reports a problem when the info string is empty; not fixable. Also confirm (regression test) that a '#'-looking line inside such a fence is not reported as heading-increment/first-heading-h1 (already guaranteed by parse.js tagging, task 1, but worth an explicit integration test here per PRD acceptance criterion 7).",
+        "details": "list-marker: check(doc) scans list-item lines in order, remembers the marker of the first list item in the file, and reports any later list-item line using a different marker; fix(doc) rewrites the marker character of offending lines to match the first marker while preserving indent and text content. fence-language: check(doc) scans fence-open lines and reports a problem when the info string is empty; not fixable. Also confirm (regression test) that a '#'-looking line inside such a fence is not reported as heading-increment/first-heading-h1 (already guaranteed by parse.js tagging, task 1, but worth an explicit integration test here per PRD acceptance criterion 7).\n<info added on 2026-12-10T06:04:10.381Z>\nlist-marker reports at the marker's column (indent + 1), message \"List marker is *, not -\" (same shape as first-heading-h1's \"First heading is level 2, not level 1\"). A byte order mark never shifts it: only line 1 can carry one, and the first list item is never reported.\n</info added on 2026-12-10T06:04:10.381Z>\n<info added on 2026-12-10T06:04:11.604Z>\nfence-language reports at the first backtick or tilde, after any indent, not counting a byte order mark (fences can be on line 1, unit-tested). Message \"Code fence has no language\". An info string of only spaces counts as empty; unclosed fences still report.\n</info added on 2026-12-10T06:04:11.604Z>\n<info added on 2026-12-10T06:04:12.932Z>\nNested list items are held to the first marker in the file too, as the PRD says \"every unordered list item in a file\". A per-level style would be a separate option, not done.\n</info added on 2026-12-10T06:04:12.932Z>\n<info added on 2026-12-10T06:04:14.130Z>\nlist-marker fix leaves a line alone (still reported) when the new marker would turn it into a thematic break, e.g. \"* - -\" -> \"- - -\". Keeps --fix from changing meaning and --fix twice == once. THEMATIC_BREAK regex is copied from parse.js so this branch touches no shared source.\n</info added on 2026-12-10T06:04:14.130Z>\n<info added on 2026-12-10T06:04:15.387Z>\nFixtures: list-marker fixture is test/fixtures/fix/list-marker.md with its .fixed.md twin (the --fix loop convention) rather than test/fixtures/list-marker.md from the Files list; fence-language fixture is test/fixtures/fence-language.md, with ## and ### lines inside fences placed so that misreading them would set off first-heading-h1 and heading-increment (checked by stripping the fences). All fixture lines <= 80 chars for line-length (task 5).\n</info added on 2026-12-10T06:04:15.387Z>",
         "testStrategy": "Unit tests for list-marker: - then * reports on the * line, --fix changes it to - and keeps indent/text; mixed +/- cases. Unit tests for fence-language: fence with no info string reports; fence with info string does not. Integration test combining a fence containing a '#' line to confirm no heading rule fires (PRD criterion 7).",
         "acceptanceCriteria": [
           {
@@ -478,7 +478,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-08T01:28:09.380Z",
+        "updatedAt": "2026-12-10T06:04:15.401Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "6"
       },
@@ -942,6 +942,23 @@
         "updatedAt": "2026-12-10T04:35:07.070Z",
         "createdAt": "2026-12-09T04:04:58.680Z",
         "id": "16"
+      },
+      {
+        "title": "Share the thematic-break pattern between parse.js and list-marker",
+        "description": "src/rules/list-marker.js copies THEMATIC_BREAK from src/parse.js to check that rewriting a marker does not turn a list item into a thematic break. Export it from parse.js (or a small helper) and import it in the rule, so the two cannot drift. Left out of task 6 to keep that branch off shared source files while task 5 runs in parallel.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "6": "discovered-from"
+          }
+        },
+        "subtasks": [],
+        "createdAt": "2026-12-10T06:04:16.644Z",
+        "id": "17"
       }
     ],
     "metadata": {
@@ -967,7 +984,7 @@
       "tags": [
         "master"
       ],
-      "highestId": 16
+      "highestId": 17
     }
   }
 }
