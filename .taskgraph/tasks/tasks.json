@@ -333,29 +333,29 @@
       {
         "title": "Flag lines that are too long",
         "description": "Implement src/rules/line-length.js: reports lines longer than a configurable lineLength (default 80), exempting heading lines, code lines, and lines whose only long word is a URL.",
-        "status": "in-progress",
+        "status": "review",
         "priority": "medium",
         "dependencies": [
           "2"
         ],
-        "details": "check(doc, options) uses options.lineLength (default 80). For each 'text' or 'list-item' line exceeding the limit, report a problem unless: the line's kind is 'heading' or 'code' (always exempt), or the line's only word longer than the limit is a single URL-looking token (e.g. matches /^https?:\\/\\/\\S+$/) with the rest of the line short enough to otherwise pass — per PRD, 'lines whose only long word is a URL are exempt'. Not fixable.\n<info added on 2026-12-10T06:00:51.336Z>\nCriterion 4 (user chose option A): tested at the rule level with check(doc, { lineLength: 100 }). Nothing reads .tidemark.json until task 7, so src/config.js and bin/tidemark.js are left alone here; task 7 has a note to cover .tidemark.json -> line-length end to end.\n</info added on 2026-12-10T06:00:51.336Z>\n<info added on 2026-12-10T06:04:04.589Z>\nCharacters: a character is a code point ([...text].length), so an emoji or accented letter counts as one, not two UTF-16 units. A tab counts as one character (the PRD says \"characters\", not columns). A byte order mark on line 1 counts as none, as in trailing-space.\n</info added on 2026-12-10T06:04:04.589Z>\n<info added on 2026-12-10T06:04:05.829Z>\nColumn: every problem is reported at column lineLength + 1, the first character past the limit. Message: \"Line is N characters long, over the limit of L\".\n</info added on 2026-12-10T06:04:05.829Z>\n<info added on 2026-12-10T06:04:06.993Z>\nWhich lines: only text and list-item lines are checked. Headings, code lines and the fence-open/fence-close lines are exempt, the fences as part of the code block. Indented code blocks are tagged text by the parser (PRD), so they are checked.\n</info added on 2026-12-10T06:04:06.993Z>\n<info added on 2026-12-10T06:04:08.223Z>\nURL exemption: words are split on spaces and tabs, and a long word is one longer than lineLength. A line is exempt when it has exactly one long word, that word contains http:// or https:// (so <url> and [text](url) count), and the rest of the line fits within the limit once that word is taken out. This reconciles criterion 3 (\"regardless of total length\") with the task details (\"rest of the line short enough to otherwise pass\"). Still reported: two long URLs, a long URL plus another long word, a URL no longer than the limit (wrap before it), or too much other text beside the URL.\n</info added on 2026-12-10T06:04:08.223Z>\n<info added on 2026-12-10T06:04:09.478Z>\nTests: 15 unit tests in test/rules/line-length.test.js and one CLI test in test/cli.test.js on test/fixtures/line-length.md (the fixture fences say text and it has no lists, so task 6 rules stay quiet). All failed with no rule and the exemption tests also failed with a naive report-every-long-line rule; all pass with the real rule. Full suite on Windows: 119 tests, only the 6 known task-16 failures.\n</info added on 2026-12-10T06:04:09.478Z>",
+        "details": "check(doc, options) uses options.lineLength (default 80). For each 'text' or 'list-item' line exceeding the limit, report a problem unless: the line's kind is 'heading' or 'code' (always exempt), or the line's only word longer than the limit is a single URL-looking token (e.g. matches /^https?:\\/\\/\\S+$/) with the rest of the line short enough to otherwise pass — per PRD, 'lines whose only long word is a URL are exempt'. Not fixable.\n<info added on 2026-12-10T06:00:51.336Z>\nCriterion 4 (user chose option A): tested at the rule level with check(doc, { lineLength: 100 }). Nothing reads .tidemark.json until task 7, so src/config.js and bin/tidemark.js are left alone here; task 7 has a note to cover .tidemark.json -> line-length end to end.\n</info added on 2026-12-10T06:00:51.336Z>\n<info added on 2026-12-10T06:04:04.589Z>\nCharacters: a character is a code point ([...text].length), so an emoji or accented letter counts as one, not two UTF-16 units. A tab counts as one character (the PRD says \"characters\", not columns). A byte order mark on line 1 counts as none, as in trailing-space.\n</info added on 2026-12-10T06:04:04.589Z>\n<info added on 2026-12-10T06:04:05.829Z>\nColumn: every problem is reported at column lineLength + 1, the first character past the limit. Message: \"Line is N characters long, over the limit of L\".\n</info added on 2026-12-10T06:04:05.829Z>\n<info added on 2026-12-10T06:04:06.993Z>\nWhich lines: only text and list-item lines are checked. Headings, code lines and the fence-open/fence-close lines are exempt, the fences as part of the code block. Indented code blocks are tagged text by the parser (PRD), so they are checked.\n</info added on 2026-12-10T06:04:06.993Z>\n<info added on 2026-12-10T06:04:08.223Z>\nURL exemption: words are split on spaces and tabs, and a long word is one longer than lineLength. A line is exempt when it has exactly one long word, that word contains http:// or https:// (so <url> and [text](url) count), and the rest of the line fits within the limit once that word is taken out. This reconciles criterion 3 (\"regardless of total length\") with the task details (\"rest of the line short enough to otherwise pass\"). Still reported: two long URLs, a long URL plus another long word, a URL no longer than the limit (wrap before it), or too much other text beside the URL.\n</info added on 2026-12-10T06:04:08.223Z>\n<info added on 2026-12-10T06:04:09.478Z>\nTests: 15 unit tests in test/rules/line-length.test.js and one CLI test in test/cli.test.js on test/fixtures/line-length.md (the fixture fences say text and it has no lists, so task 6 rules stay quiet). All failed with no rule and the exemption tests also failed with a naive report-every-long-line rule; all pass with the real rule. Full suite on Windows: 119 tests, only the 6 known task-16 failures.\n</info added on 2026-12-10T06:04:09.478Z>\n<info added on 2026-12-10T06:11:00.249Z>\nOpened PR #27 (https://github.com/stephennmiller/tidemark/pull/27). Criterion 4 checked at the rule level per option A; task 7 covers .tidemark.json end to end.\n</info added on 2026-12-10T06:11:00.249Z>",
         "testStrategy": "Unit tests: 81-char prose line reports; same text inside a fence (kind 'code') does not; a line containing only a 120-char URL does not; with lineLength 100 an 81-char line passes. CLI integration test loading lineLength from .tidemark.json per PRD acceptance criterion 5.",
         "acceptanceCriteria": [
           {
             "text": "An 81-character prose line reports line-length under default config",
-            "checked": false
+            "checked": true
           },
           {
             "text": "The same long line inside a code fence or as a heading is not reported",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A line whose only long word is a URL is not reported regardless of total length",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Setting lineLength to 100 in .tidemark.json makes an 81-character line pass",
-            "checked": false
+            "checked": true
           }
         ],
         "assignee": "wilsonthebaptiste",
@@ -393,7 +393,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-10T06:04:09.494Z",
+        "updatedAt": "2026-12-10T06:11:00.263Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "5"
       },
