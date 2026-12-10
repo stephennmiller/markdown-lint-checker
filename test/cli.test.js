@@ -44,6 +44,29 @@ test('problems print sorted by file, a directory brings in every .md file under 
   });
 });
 
+// These run the real rules in src/rules/, as a user would.
+const headings = fileURLToPath(new URL('./fixtures/headings', import.meta.url));
+
+test('# then ### reports heading-increment on the ### line and exits 1', () => {
+  assert.deepEqual(run(['skipped-level.md'], headings), {
+    status: 1,
+    stdout: 'skipped-level.md:5:1 heading-increment Heading jumps from level 1 to level 3\n',
+    stderr: '',
+  });
+});
+
+test('a file whose first heading is ## reports first-heading-h1 and exits 1', () => {
+  assert.deepEqual(run(['starts-at-h2.md'], headings), {
+    status: 1,
+    stdout: 'starts-at-h2.md:1:1 first-heading-h1 First heading is level 2, not level 1\n',
+    stderr: '',
+  });
+});
+
+test('headings that start at # and go down one level at a time report nothing', () => {
+  assert.deepEqual(run(['in-order.md'], headings), { status: 0, stdout: '', stderr: '' });
+});
+
 test('a glob that matches no files exits 2 with a message on stderr', () => {
   assert.deepEqual(run(['a.md', 'nope/*.md']), { status: 2, stdout: '', stderr: 'tidemark: no files match nope/*.md\n' });
 });
