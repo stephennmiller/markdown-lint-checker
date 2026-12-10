@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadRules, runRules } from '../src/engine.js';
 
 const OPTIONS = { rules: {}, lineLength: 80 };
@@ -56,6 +57,12 @@ test('a rule file without a check function is an error naming the file', async (
 test('two rules with the same id are an error', async () => {
   const dir = rulesDir('duplicate', { 'one.js': ruleSource('same'), 'two.js': ruleSource('same') });
   await assert.rejects(loadRules(dir), /two\.js.*"same"/);
+});
+
+test('the heading rules load from src/rules/, so they run when no rule is picked', async () => {
+  const ids = (await loadRules(fileURLToPath(new URL('../src/rules', import.meta.url)))).map((r) => r.id);
+  assert.ok(ids.includes('heading-increment'), ids.join(', '));
+  assert.ok(ids.includes('first-heading-h1'), ids.join(', '));
 });
 
 test('a missing rules folder means no rules', async () => {

@@ -104,8 +104,8 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 2,
             "url": "https://github.com/stephennmiller/tidemark/issues/2",
-            "syncedAt": "2026-12-08T02:38:50.786Z",
-            "lastPushedStatus": "review",
+            "syncedAt": "2026-12-09T03:12:58.260Z",
+            "lastPushedStatus": "done",
             "bodyHash": "754e0f3ccc537e1ef6df6e84d1f34f7fd20d0441e616350a60861f85573e11b7",
             "assignee": "stephennmiller",
             "includeDetails": true
@@ -147,36 +147,36 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-08T12:25:33.747Z",
+        "updatedAt": "2026-12-09T03:12:58.289Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "2"
       },
       {
         "title": "Check that heading levels are in order",
         "description": "Implement src/rules/heading-increment.js and src/rules/first-heading-h1.js, register them with the engine, and wire them into the CLI's default rule set.",
-        "status": "pending",
+        "status": "review",
         "priority": "high",
         "dependencies": [
           "2"
         ],
-        "details": "heading-increment: check(doc) walks heading lines in order and reports a problem when a heading's level is more than one deeper than the previous heading's level, with line/column of the offending heading. first-heading-h1: check(doc) finds the first heading line and reports a problem if its level is not 1. Neither rule is fixable (no fix function). Register both in engine's known-rule list consumed by config validation.",
+        "details": "heading-increment: check(doc) walks heading lines in order and reports a problem when a heading's level is more than one deeper than the previous heading's level, with line/column of the offending heading. first-heading-h1: check(doc) finds the first heading line and reports a problem if its level is not 1. Neither rule is fixable (no fix function). Register both in engine's known-rule list consumed by config validation.\n<info added on 2026-12-09T03:14:40.655Z>\nAdded src/rules/heading-increment.js and src/rules/first-heading-h1.js. No change to bin/tidemark.js or the engine was needed: loadRules picks up every file in src/rules/, so adding the files registers the rules and runs them by default (no known-rule list exists yet; config validation in task 7 can read ids from loadRules). heading-increment compares each heading with the one just before it, not the deepest so far, and leaves the first heading to first-heading-h1. Column is where the #s start, not counting a byte order mark. Fixtures live in test/fixtures/headings/ (skipped-level.md, starts-at-h2.md, in-order.md).\n</info added on 2026-12-09T03:14:40.655Z>",
         "testStrategy": "node --test unit tests per rule using small in-memory documents (via parse.js) covering: valid increment sequences, a # then ### violation, a file starting with ## violation, and a file with no headings reporting nothing. End-to-end CLI test using test/fixtures/ files matching PRD acceptance criteria 2 and 3.",
         "acceptanceCriteria": [
           {
             "text": "A fixture with # then ### reports heading-increment on the ### line and the CLI exits 1",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A fixture whose first heading is ## reports first-heading-h1",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Neither rule reports anything for a correctly incrementing, H1-first document",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Both rules are registered and included when no --rule filter is given",
-            "checked": false
+            "checked": true
           }
         ],
         "assignee": "wilsonthebaptiste",
@@ -189,9 +189,9 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 3,
             "url": "https://github.com/stephennmiller/tidemark/issues/3",
-            "syncedAt": "2026-12-08T01:28:01.471Z",
-            "lastPushedStatus": "pending",
-            "bodyHash": "48535fa4b2e4fddf6ad2d7938c3709fb43ea6abfe4816b72cb83b6ff816994cb",
+            "syncedAt": "2026-12-09T03:19:29.666Z",
+            "lastPushedStatus": "review",
+            "bodyHash": "ead49d5e08807c2b6c327c3290c40b2f58e87b0d29798975f94ec339fe033ff4",
             "assignee": "wilsonthebaptiste",
             "includeDetails": true
           }
@@ -234,7 +234,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-08T01:28:01.473Z",
+        "updatedAt": "2026-12-09T03:19:29.680Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "3"
       },
@@ -789,6 +789,7 @@
             "checked": false
           }
         ],
+        "assignee": "stephennmiller",
         "metadata": {
           "github": {
             "repo": "stephennmiller/tidemark",
@@ -797,11 +798,12 @@
             "syncedAt": "2026-12-07T20:09:07.163Z",
             "lastPushedStatus": "pending",
             "bodyHash": "64849794daa8d0a062c8d65395e1cbf7833d426fbe6fdd243a84bae89af09dc0",
-            "includeDetails": true
+            "includeDetails": true,
+            "assignee": "stephennmiller"
           }
         },
         "subtasks": [],
-        "updatedAt": "2026-12-07T20:09:07.168Z",
+        "updatedAt": "2026-12-09T03:12:58.307Z",
         "createdAt": "2026-12-07T20:02:20.283Z",
         "id": "12"
       },
