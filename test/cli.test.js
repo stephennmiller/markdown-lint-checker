@@ -161,3 +161,22 @@ test('a file --fix cannot write is reported on stderr, its problems are still sh
     assert.match(stderr, /^tidemark: .*trailing-space\.md/);
     assert.deepEqual(readFileSync(file), readFileSync(join(fixable, 'trailing-space.md')));
   });
+
+// latin1.md is '# Café ' saved as Latin-1, so é is the byte 0xE9, which is not UTF-8.
+test('--fix leaves a file that is not valid UTF-8 alone, says so on stderr, still shows its problems and exits 2', (t) => {
+  const dir = copyOf(t, 'latin1.md');
+  assert.deepEqual(run(['--fix', 'latin1.md'], dir), {
+    status: 2,
+    stdout: 'latin1.md:1:7 trailing-space Line ends in spaces or tabs\n',
+    stderr: 'tidemark: latin1.md is not valid UTF-8, so --fix left it alone\n',
+  });
+  assert.deepEqual(readFileSync(join(dir, 'latin1.md')), readFileSync(join(fixable, 'latin1.md')));
+});
+
+test('without --fix, a file that is not valid UTF-8 is linted as usual', () => {
+  assert.deepEqual(run(['latin1.md'], fixable), {
+    status: 1,
+    stdout: 'latin1.md:1:7 trailing-space Line ends in spaces or tabs\n',
+    stderr: '',
+  });
+});

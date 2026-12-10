@@ -25,26 +25,32 @@ async function main(args) {
   const rules = await loadRules(fileURLToPath(new URL('../src/rules', import.meta.url)));
   const results = [];
   let failed = false;
-  const report = (error) => {
-    process.stderr.write(`tidemark: ${error.message}\n`);
+  const report = (message) => {
+    process.stderr.write(`tidemark: ${message}\n`);
     failed = true;
   };
   for (const file of await findFiles(paths)) {
-    let text;
+    let raw;
     try {
-      text = readFileSync(file, 'utf8');
+      raw = readFileSync(file);
     } catch (error) {
-      report(error);
+      report(error.message);
       continue;
     }
+    let text = raw.toString('utf8');
     const fixed = fix ? fixText(text, DEFAULTS, rules) : text;
     // Written only when a fix changed something, so a clean file keeps its bytes and its timestamp.
     if (fixed !== text) {
-      try {
-        writeFileSync(file, fixed);
-        text = fixed;
-      } catch (error) {
-        report(error);
+      // Bytes that aren't UTF-8 decode to U+FFFD, and writing that back would change bytes no rule touched.
+      if (!Buffer.from(text).equals(raw)) {
+        report(`${file} is not valid UTF-8, so --fix left it alone`);
+      } else {
+        try {
+          writeFileSync(file, fixed);
+          text = fixed;
+        } catch (error) {
+          report(error.message);
+        }
       }
     }
     results.push({ file, problems: runRules(parseDocument(text), DEFAULTS, rules) });

@@ -890,10 +890,10 @@
       {
         "title": "Do not let --fix damage files that are not valid UTF-8",
         "description": "bin/tidemark.js reads each file as UTF-8, so bytes that are not valid UTF-8 become U+FFFD. If --fix then changes the file, it writes those replacement characters back, silently changing bytes no rule asked to change. Before writing, check that the text encodes back to the bytes that were read; if not, leave the file alone, print a warning on stderr naming the file, and decide whether the run exits 2. Test with a fixture holding an invalid byte and a trailing space.",
-        "status": "pending",
+        "status": "review",
         "priority": "medium",
         "dependencies": [],
-        "details": "",
+        "details": "<info added on 2026-12-10T04:19:37.597Z>\nDone in PR #23 (task 4), at review request. bin/tidemark.js reads raw bytes and decodes them; before --fix writes, it checks that the decoded text re-encodes to the bytes read. If not, the file is left alone, stderr says <file> is not valid UTF-8, so --fix left it alone, the problems of the original text are still shown, and the run exits 2, as for a file that cannot be written. Without --fix such a file is linted as before. Fixture: test/fixtures/fix/latin1.md (# Café with a trailing space, é as the Latin-1 byte 0xE9).\n</info added on 2026-12-10T04:19:37.597Z>",
         "testStrategy": "",
         "metadata": {
           "taskLinks": {
@@ -901,6 +901,7 @@
           }
         },
         "subtasks": [],
+        "updatedAt": "2026-12-10T04:19:38.912Z",
         "createdAt": "2026-12-09T04:04:56.944Z",
         "id": "15"
       },

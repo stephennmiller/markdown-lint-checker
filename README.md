@@ -22,7 +22,7 @@ symlink, is linted once. Each problem prints as one line, sorted by file, then
 line, then column:
 
 ```text
-docs/guide.md:12:41 trailing-space Trailing whitespace
+docs/guide.md:12:41 trailing-space Line ends in spaces or tabs
 ```
 
 | Option            | What it does                                        |
@@ -37,7 +37,8 @@ Exit status is `0` when no problems remain, `1` when some do, and `2` for a
 usage error such as an unknown option, an unknown rule, a bad config file or
 an argument that matches no files. It is also `2` when a file or folder can't
 be read: an unreadable file is skipped and the others are still linted, while a
-folder that can't be listed stops the run.
+folder that can't be listed stops the run. With `--fix`, a file that can't be
+written, or that isn't valid UTF-8, is left as it was and also makes it `2`.
 
 ## Rules
 
