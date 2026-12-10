@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadRules, runRules } from '../src/engine.js';
+import { fixText, loadRules, runRules } from '../src/engine.js';
 
 const OPTIONS = { rules: {}, lineLength: 80 };
 const rule = (id, problems) => ({ id, description: 'stand-in', check: () => problems });
@@ -39,6 +39,27 @@ test('each rule gets the document and the options, and a rule turned off does no
 
 test('no rules means no problems', () => {
   assert.deepEqual(runRules([], OPTIONS, []), []);
+});
+
+// A stand-in fixable rule that edits each line's content.
+const fixer = (id, edit) => ({ id, description: 'stand-in', check: () => [], fix: (doc) => doc.map((line) => ({ ...line, content: edit(line.content) })) });
+
+test('fixText runs each fixable rule in turn on what the one before it left, keeping line endings', () => {
+  const hash = fixer('hash', (content) => `# ${content}`);
+  const upper = fixer('upper', (content) => content.toUpperCase());
+  assert.equal(fixText('a\r\nb', OPTIONS, [hash, upper]), '# A\r\n# B');
+});
+
+test('each fix gets a freshly parsed document, so it sees what earlier fixes made', () => {
+  const kinds = [];
+  const record = { id: 'record', description: 'stand-in', check: () => [], fix: (doc) => { kinds.push(...doc.map((line) => line.kind)); return doc; } };
+  fixText('a\nb\n', OPTIONS, [fixer('hash', (content) => `# ${content}`), record]);
+  assert.deepEqual(kinds, ['heading', 'heading']);
+});
+
+test('fixText skips rules without a fix and rules turned off', () => {
+  const off = fixer('off', () => 'should not appear');
+  assert.equal(fixText('a\n', { ...OPTIONS, rules: { off: false } }, [rule('plain', []), off]), 'a\n');
 });
 
 // macOS lists a folder's files in name order anyway; Linux, where CI runs, usually doesn't,

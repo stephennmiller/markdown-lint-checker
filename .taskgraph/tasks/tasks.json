@@ -104,9 +104,9 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 2,
             "url": "https://github.com/stephennmiller/tidemark/issues/2",
-            "syncedAt": "2026-12-09T03:12:58.260Z",
+            "syncedAt": "2026-12-10T04:35:08.703Z",
             "lastPushedStatus": "done",
-            "bodyHash": "754e0f3ccc537e1ef6df6e84d1f34f7fd20d0441e616350a60861f85573e11b7",
+            "bodyHash": "116c5144f222620eb82caa45d80f8e87922782a9cf5351b9ddb917d7a0433bd7",
             "assignee": "stephennmiller",
             "includeDetails": true
           },
@@ -147,7 +147,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-09T03:12:58.289Z",
+        "updatedAt": "2026-12-10T04:35:08.710Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "2"
       },
@@ -241,29 +241,29 @@
       {
         "title": "Find and fix trailing spaces and extra blank lines",
         "description": "Implement src/rules/trailing-space.js and src/rules/blank-lines.js (both fixable), and add the --fix flag to bin/tidemark.js so fixable rules rewrite files in place, preserving original line endings, and idempotently.",
-        "status": "pending",
+        "status": "review",
         "priority": "high",
         "dependencies": [
           "2"
         ],
-        "details": "trailing-space: check(doc) reports each line ending in spaces/tabs at the column of the first trailing whitespace character; fix(doc) returns lines with trailing whitespace stripped, endings preserved. blank-lines: check(doc) reports runs of two+ consecutive blank lines (once per run) and a file not ending in exactly one newline; fix(doc) collapses consecutive blank lines to one and normalizes the file to end with exactly one newline. CLI: add --fix parsing; when present, run only fixable rules' fix() to produce new content, write back to disk only if changed, byte-for-byte identical otherwise, then re-run check() on the fixed content and report only remaining problems (from any enabled rule, not just fixable ones). Ensure running --fix twice is idempotent (second run produces no changes).\n<info added on 2026-12-07T20:00:35.364Z>\nHeads-up from task 1: parse.js keeps each line's own ending (\\n, \\r\\n, or none on a last line with no newline). When blank-lines --fix adds a missing final newline or drops extra ones, reuse the file's ending (the previous line's, else \\n) instead of always writing \\n, so a CRLF file stays CRLF (PRD criterion 15). Line 1's content can start with a byte order mark; keep it.\n</info added on 2026-12-07T20:00:35.364Z>",
+        "details": "trailing-space: check(doc) reports each line ending in spaces/tabs at the column of the first trailing whitespace character; fix(doc) returns lines with trailing whitespace stripped, endings preserved. blank-lines: check(doc) reports runs of two+ consecutive blank lines (once per run) and a file not ending in exactly one newline; fix(doc) collapses consecutive blank lines to one and normalizes the file to end with exactly one newline. CLI: add --fix parsing; when present, run only fixable rules' fix() to produce new content, write back to disk only if changed, byte-for-byte identical otherwise, then re-run check() on the fixed content and report only remaining problems (from any enabled rule, not just fixable ones). Ensure running --fix twice is idempotent (second run produces no changes).\n<info added on 2026-12-07T20:00:35.364Z>\nHeads-up from task 1: parse.js keeps each line's own ending (\\n, \\r\\n, or none on a last line with no newline). When blank-lines --fix adds a missing final newline or drops extra ones, reuse the file's ending (the previous line's, else \\n) instead of always writing \\n, so a CRLF file stays CRLF (PRD criterion 15). Line 1's content can start with a byte order mark; keep it.\n</info added on 2026-12-07T20:00:35.364Z>\n<info added on 2026-12-09T03:31:23.671Z>\nAdded src/rules/trailing-space.js and src/rules/blank-lines.js, fixText(text, options, rules) in src/engine.js, and --fix in bin/tidemark.js. fixText runs each enabled fixable rule in file order, re-parsing the text before each fix so it sees what the earlier fixes did. The CLI writes a file only when the fixed text differs (a clean file keeps its bytes and mtime), then lints the fixed text with every rule. A file --fix cannot write is reported on stderr, its original problems are still shown, and the run exits 2. trailing-space checks every line, code fences included (the PRD says no line). blank-lines leaves blank lines inside code fences alone; blank lines at the end of the file are reported once as the ending (File ends with N blank lines), not also as a run; a missing final newline takes the ending of the line before it, else \\n. Fixtures are in test/fixtures/fix/, each with a .fixed.md twin holding the exact bytes --fix should write. Trial merge with task 3: one-line import conflict in test/engine.test.js, otherwise all tests pass together.\n</info added on 2026-12-09T03:31:23.671Z>",
         "testStrategy": "Unit tests for each rule's check/fix on in-memory docs, including \\r\\n fixtures to confirm endings are preserved. CLI integration test: copy a fixture to a temp file, run --fix, diff byte-for-byte against expected output, run --fix again and confirm no further changes (idempotency, PRD criterion 9). Cover PRD acceptance criteria 4, 8, 9, 15.",
         "acceptanceCriteria": [
           {
             "text": "A line ending in two spaces reports trailing-space at the correct column; --fix removes the spaces and leaves the rest of the file byte-for-byte unchanged",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Three consecutive blank lines and a file ending in two newlines both report blank-lines; --fix collapses them",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Running --fix twice produces an identical file the second time",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A file with \\r\\n endings keeps \\r\\n endings after --fix",
-            "checked": false
+            "checked": true
           }
         ],
         "assignee": "wilsonthebaptiste",
@@ -276,9 +276,9 @@
             "repo": "stephennmiller/tidemark",
             "issueNumber": 4,
             "url": "https://github.com/stephennmiller/tidemark/issues/4",
-            "syncedAt": "2026-12-08T01:28:04.143Z",
-            "lastPushedStatus": "pending",
-            "bodyHash": "6563a39482a143b76c4fcf53a5aa89224beec83f08fec35fcd98a6b06ece1d59",
+            "syncedAt": "2026-12-10T04:35:10.703Z",
+            "lastPushedStatus": "review",
+            "bodyHash": "fa6c9862a6de617374fb678944b93071dad4e0885ff43a6b0496759a89da820e",
             "assignee": "wilsonthebaptiste",
             "includeDetails": true
           }
@@ -326,7 +326,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-08T01:28:04.145Z",
+        "updatedAt": "2026-12-10T04:35:10.710Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "4"
       },
@@ -888,6 +888,60 @@
         "updatedAt": "2026-12-07T20:51:47.633Z",
         "createdAt": "2026-12-07T20:51:26.228Z",
         "id": "14"
+      },
+      {
+        "title": "Do not let --fix damage files that are not valid UTF-8",
+        "description": "bin/tidemark.js reads each file as UTF-8, so bytes that are not valid UTF-8 become U+FFFD. If --fix then changes the file, it writes those replacement characters back, silently changing bytes no rule asked to change. Before writing, check that the text encodes back to the bytes that were read; if not, leave the file alone, print a warning on stderr naming the file, and decide whether the run exits 2. Test with a fixture holding an invalid byte and a trailing space.",
+        "status": "review",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "<info added on 2026-12-10T04:19:37.597Z>\nDone in PR #23 (task 4), at review request. bin/tidemark.js reads raw bytes and decodes them; before --fix writes, it checks that the decoded text re-encodes to the bytes read. If not, the file is left alone, stderr says <file> is not valid UTF-8, so --fix left it alone, the problems of the original text are still shown, and the run exits 2, as for a file that cannot be written. Without --fix such a file is linted as before. Fixture: test/fixtures/fix/latin1.md (# Café with a trailing space, é as the Latin-1 byte 0xE9).\n</info added on 2026-12-10T04:19:37.597Z>",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "4": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 24,
+            "url": "https://github.com/stephennmiller/tidemark/issues/24",
+            "syncedAt": "2026-12-10T04:35:05.630Z",
+            "lastPushedStatus": "review",
+            "bodyHash": "c05cc74d092c6e20187b9a34fe91e2a9bd326c8bb3388f42fefea843de79f45e",
+            "includeDetails": true
+          }
+        },
+        "subtasks": [],
+        "updatedAt": "2026-12-10T04:35:05.644Z",
+        "createdAt": "2026-12-09T04:04:56.944Z",
+        "id": "15"
+      },
+      {
+        "title": "Make the tests run and pass on Windows",
+        "description": "npm test finds 0 tests under cmd.exe, because the single quotes in the test script reach node --test literally; a quoting that works in both sh and cmd (or a node script) fixes it. Running node --test directly on Windows, 6 tests fail on main: path separators in files.test.js results (expected [v1]/x.md, got [v1]\\x.md), the symlink test, the unreadable folder and file tests (chmod does not stop reading on Windows), and the CLI tests that print nested paths. Decide whether Windows is supported; if so, print paths with / and skip the chmod and symlink tests where the OS cannot honor them, and consider a Windows job in CI.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "4": "discovered-from"
+          },
+          "github": {
+            "repo": "stephennmiller/tidemark",
+            "issueNumber": 25,
+            "url": "https://github.com/stephennmiller/tidemark/issues/25",
+            "syncedAt": "2026-12-10T04:35:07.063Z",
+            "lastPushedStatus": "pending",
+            "bodyHash": "c81d3224c0e2a1b9df7814c34880622e10faf834461891a50b8e1b2c101f7d59",
+            "includeDetails": true
+          }
+        },
+        "subtasks": [],
+        "updatedAt": "2026-12-10T04:35:07.070Z",
+        "createdAt": "2026-12-09T04:04:58.680Z",
+        "id": "16"
       }
     ],
     "metadata": {
@@ -913,7 +967,7 @@
       "tags": [
         "master"
       ],
-      "highestId": 14
+      "highestId": 16
     }
   }
 }
