@@ -400,7 +400,7 @@
       {
         "title": "Keep list markers consistent and require code fence languages",
         "description": "Implement src/rules/list-marker.js (fixable) enforcing a single unordered-list marker per file, and src/rules/fence-language.js enforcing an info string on every opening fence.",
-        "status": "in-progress",
+        "status": "review",
         "priority": "medium",
         "dependencies": [
           "2",
@@ -412,19 +412,19 @@
         "acceptanceCriteria": [
           {
             "text": "A list using - then * reports list-marker on the * line; --fix changes it to - and preserves indent and text",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A fence opened with three backticks and no info string reports fence-language",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A '#' line inside that fence is not reported as a heading by any rule",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A fence with a non-empty info string reports nothing",
-            "checked": false
+            "checked": true
           }
         ],
         "assignee": "wilsonthebaptiste",
@@ -478,7 +478,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-10T06:04:15.401Z",
+        "updatedAt": "2026-12-10T06:11:43.370Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "6"
       },
