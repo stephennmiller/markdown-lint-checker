@@ -67,6 +67,17 @@ test('headings that start at # and go down one level at a time report nothing', 
   assert.deepEqual(run(['in-order.md'], headings), { status: 0, stdout: '', stderr: '' });
 });
 
+// line-length.md has the same 81-character line as prose and inside a fence,
+// a heading over 80 characters, and a lone 120-character URL.
+test('an 81-character prose line reports line-length, but not inside a fence, as a heading or as a lone URL', () => {
+  const fixtures = fileURLToPath(new URL('./fixtures', import.meta.url));
+  assert.deepEqual(run(['line-length.md'], fixtures), {
+    status: 1,
+    stdout: 'line-length.md:3:81 line-length Line is 81 characters long, over the limit of 80\n',
+    stderr: '',
+  });
+});
+
 test('a glob that matches no files exits 2 with a message on stderr', () => {
   assert.deepEqual(run(['a.md', 'nope/*.md']), { status: 2, stdout: '', stderr: 'tidemark: no files match nope/*.md\n' });
 });
