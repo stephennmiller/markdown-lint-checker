@@ -420,31 +420,31 @@
       {
         "title": "Keep list markers consistent and require code fence languages",
         "description": "Implement src/rules/list-marker.js (fixable) enforcing a single unordered-list marker per file, and src/rules/fence-language.js enforcing an info string on every opening fence.",
-        "status": "pending",
+        "status": "done",
         "priority": "medium",
         "dependencies": [
           "2",
           "3",
           "4"
         ],
-        "details": "list-marker: check(doc) scans list-item lines in order, remembers the marker of the first list item in the file, and reports any later list-item line using a different marker; fix(doc) rewrites the marker character of offending lines to match the first marker while preserving indent and text content. fence-language: check(doc) scans fence-open lines and reports a problem when the info string is empty; not fixable. Also confirm (regression test) that a '#'-looking line inside such a fence is not reported as heading-increment/first-heading-h1 (already guaranteed by parse.js tagging, task 1, but worth an explicit integration test here per PRD acceptance criterion 7).",
+        "details": "list-marker: check(doc) scans list-item lines in order, remembers the marker of the first list item in the file, and reports any later list-item line using a different marker; fix(doc) rewrites the marker character of offending lines to match the first marker while preserving indent and text content. fence-language: check(doc) scans fence-open lines and reports a problem when the info string is empty; not fixable. Also confirm (regression test) that a '#'-looking line inside such a fence is not reported as heading-increment/first-heading-h1 (already guaranteed by parse.js tagging, task 1, but worth an explicit integration test here per PRD acceptance criterion 7).\n<info added on 2026-12-10T06:04:10.381Z>\nlist-marker reports at the marker's column (indent + 1), message \"List marker is *, not -\" (same shape as first-heading-h1's \"First heading is level 2, not level 1\"). A byte order mark never shifts it: only line 1 can carry one, and the first list item is never reported.\n</info added on 2026-12-10T06:04:10.381Z>\n<info added on 2026-12-10T06:04:11.604Z>\nfence-language reports at the first backtick or tilde, after any indent, not counting a byte order mark (fences can be on line 1, unit-tested). Message \"Code fence has no language\". An info string of only spaces counts as empty; unclosed fences still report.\n</info added on 2026-12-10T06:04:11.604Z>\n<info added on 2026-12-10T06:04:12.932Z>\nNested list items are held to the first marker in the file too, as the PRD says \"every unordered list item in a file\". A per-level style would be a separate option, not done.\n</info added on 2026-12-10T06:04:12.932Z>\n<info added on 2026-12-10T06:04:14.130Z>\nlist-marker fix leaves a line alone (still reported) when the new marker would turn it into a thematic break, e.g. \"* - -\" -> \"- - -\". Keeps --fix from changing meaning and --fix twice == once. THEMATIC_BREAK regex is copied from parse.js so this branch touches no shared source.\n</info added on 2026-12-10T06:04:14.130Z>\n<info added on 2026-12-10T06:04:15.387Z>\nFixtures: list-marker fixture is test/fixtures/fix/list-marker.md with its .fixed.md twin (the --fix loop convention) rather than test/fixtures/list-marker.md from the Files list; fence-language fixture is test/fixtures/fence-language.md, with ## and ### lines inside fences placed so that misreading them would set off first-heading-h1 and heading-increment (checked by stripping the fences). All fixture lines <= 80 chars for line-length (task 5).\n</info added on 2026-12-10T06:04:15.387Z>\n<info added on 2026-12-11T03:45:20.418Z>\nReview on #28: list-marker --fix also leaves a line alone when the new marker would leave a lone - right under paragraph text, e.g. \"Some text\\n*\" -> \"Some text\\n-\" is a setext heading. Still reported. Checked with commonmark 0.31: the reviewer's cases render the same before and after --fix.\n</info added on 2026-12-11T03:45:20.418Z>",
         "testStrategy": "Unit tests for list-marker: - then * reports on the * line, --fix changes it to - and keeps indent/text; mixed +/- cases. Unit tests for fence-language: fence with no info string reports; fence with info string does not. Integration test combining a fence containing a '#' line to confirm no heading rule fires (PRD criterion 7).",
         "acceptanceCriteria": [
           {
             "text": "A list using - then * reports list-marker on the * line; --fix changes it to - and preserves indent and text",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A fence opened with three backticks and no info string reports fence-language",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A '#' line inside that fence is not reported as a heading by any rule",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A fence with a non-empty info string reports nothing",
-            "checked": false
+            "checked": true
           }
         ],
         "assignee": "wilsonthebaptiste",
@@ -502,7 +502,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-10T05:34:17.488Z",
+        "updatedAt": "2026-12-11T03:45:21.609Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "6"
       },
@@ -1031,7 +1031,7 @@
       "tags": [
         "master"
       ],
-      "highestId": 16
+      "highestId": 17
     }
   }
 }
