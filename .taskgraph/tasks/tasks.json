@@ -349,25 +349,25 @@
       {
         "title": "Flag lines that are too long",
         "description": "Implement src/rules/line-length.js: reports lines longer than a configurable lineLength (default 80), exempting heading lines, code lines, and lines whose only long word is a URL.",
-        "status": "pending",
+        "status": "done",
         "priority": "medium",
         "dependencies": [
           "2"
         ],
-        "details": "check(doc, options) uses options.lineLength (default 80). For each 'text' or 'list-item' line exceeding the limit, report a problem unless: the line's kind is 'heading' or 'code' (always exempt), or the line's only word longer than the limit is a single URL-looking token (e.g. matches /^https?:\\/\\/\\S+$/) with the rest of the line short enough to otherwise pass — per PRD, 'lines whose only long word is a URL are exempt'. Not fixable.",
+        "details": "check(doc, options) uses options.lineLength (default 80). For each 'text' or 'list-item' line exceeding the limit, report a problem unless: the line's kind is 'heading' or 'code' (always exempt), or the line's only word longer than the limit is a single URL-looking token (e.g. matches /^https?:\\/\\/\\S+$/) with the rest of the line short enough to otherwise pass — per PRD, 'lines whose only long word is a URL are exempt'. Not fixable.\n<info added on 2026-12-11T03:18:09.693Z>\nCriterion 4 (user chose option A): tested at the rule level with check(doc, { lineLength: 100 }). Nothing reads .tidemark.json until task 7, so src/config.js and bin/tidemark.js are left alone here. Criterion 4 stays unchecked because it is met only at the rule level; the end-to-end .tidemark.json check belongs to task 7 (its note goes in a planning PR).\n</info added on 2026-12-11T03:18:09.693Z>\n<info added on 2026-12-11T03:18:10.832Z>\nCharacters: a character is a code point ([...text].length), so an emoji or accented letter counts as one, not two UTF-16 units. A tab counts as one character (the PRD says \"characters\", not columns). A byte order mark on line 1 counts as none, as in trailing-space.\n</info added on 2026-12-11T03:18:10.832Z>\n<info added on 2026-12-11T03:18:12.046Z>\nColumn: every problem is reported at column lineLength + 1, the first character past the limit. Message: \"Line is N characters long, over the limit of L\".\n</info added on 2026-12-11T03:18:12.046Z>\n<info added on 2026-12-11T03:18:13.311Z>\nWhich lines: only text and list-item lines are checked. Headings, code lines and the fence-open/fence-close lines are exempt, the fences as part of the code block. Indented code blocks are tagged text by the parser, as the PRD requires, so they are checked; exempting them would need the parser to tag them.\n</info added on 2026-12-11T03:18:13.311Z>\n<info added on 2026-12-11T03:18:14.625Z>\nURL exemption: words are split on spaces and tabs, and a long word is one longer than lineLength. A line is exempt when it has exactly one long word, that word contains http:// or https:// (so <url> and [text](url) count), and the rest of the line fits within the limit once that word is taken out. This reconciles criterion 3 (\"regardless of total length\") with the task details (\"rest of the line short enough to otherwise pass\"). Still reported: two long URLs, a long URL plus another long word, a URL no longer than the limit (wrap before it), or too much other text beside the URL.\n</info added on 2026-12-11T03:18:14.625Z>\n<info added on 2026-12-11T03:18:15.897Z>\nTests: 15 unit tests in test/rules/line-length.test.js and one CLI test in test/cli.test.js on test/fixtures/line-length.md (the fixture fences say text and it has no lists, so task 6 rules stay quiet). All failed with no rule and the exemption tests also failed with a naive report-every-long-line rule; all pass with the real rule. Full suite on Windows: only the 6 known task-16 failures.\n</info added on 2026-12-11T03:18:15.897Z>\n<info added on 2026-12-11T03:18:17.131Z>\nPR #27 (https://github.com/stephennmiller/tidemark/pull/27). Per review, task 5 goes to done in the PR itself (taskgraph-ai 0.64.9 keeps issue #5 open while the PR says Closes #5), with criteria 1-3 checked and 4 left unchecked.\n</info added on 2026-12-11T03:18:17.131Z>",
         "testStrategy": "Unit tests: 81-char prose line reports; same text inside a fence (kind 'code') does not; a line containing only a 120-char URL does not; with lineLength 100 an 81-char line passes. CLI integration test loading lineLength from .tidemark.json per PRD acceptance criterion 5.",
         "acceptanceCriteria": [
           {
             "text": "An 81-character prose line reports line-length under default config",
-            "checked": false
+            "checked": true
           },
           {
             "text": "The same long line inside a code fence or as a heading is not reported",
-            "checked": false
+            "checked": true
           },
           {
             "text": "A line whose only long word is a URL is not reported regardless of total length",
-            "checked": false
+            "checked": true
           },
           {
             "text": "Setting lineLength to 100 in .tidemark.json makes an 81-character line pass",
@@ -413,7 +413,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-10T05:34:16.627Z",
+        "updatedAt": "2026-12-11T03:18:18.402Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "5"
       },
