@@ -517,7 +517,7 @@
           "5",
           "6"
         ],
-        "details": "src/config.js: validate .tidemark.json (or --config path) against the known rule id list and known top-level keys (rules, lineLength); throw a usage error on unknown rule id, unknown key, or invalid JSON. bin/tidemark.js: parse --config <file> to override default config path; --rule <id> (repeatable) restricts the enabled rule set to exactly the given ids, erroring with exit 2 on an unknown id; --list-rules prints each registered rule's id, fixable yes/no, and description, one per line, then exits without linting; --format json switches report.js to emit one JSON array of {file, line, column, rule, message} objects. Centralize argv parsing errors (unknown option) and 'no files matched' to exit 2 with stderr messages.",
+        "details": "src/config.js: validate .tidemark.json (or --config path) against the known rule id list and known top-level keys (rules, lineLength); throw a usage error on unknown rule id, unknown key, or invalid JSON. bin/tidemark.js: parse --config <file> to override default config path; --rule <id> (repeatable) restricts the enabled rule set to exactly the given ids, erroring with exit 2 on an unknown id; --list-rules prints each registered rule's id, fixable yes/no, and description, one per line, then exits without linting; --format json switches report.js to emit one JSON array of {file, line, column, rule, message} objects. Centralize argv parsing errors (unknown option) and 'no files matched' to exit 2 with stderr messages.\n<info added on 2026-12-11T03:20:19.117Z>\nFrom task 5: line-length reads options.lineLength (falls back to 80). Task 5 tests its criterion 4 only at the rule level, because nothing loads .tidemark.json yet, and left it unchecked. Task 7's tests must cover the end-to-end path: a .tidemark.json with \"lineLength\": 100 makes an 81-character prose line pass through the CLI (PRD acceptance criterion 5).\n</info added on 2026-12-11T03:20:19.117Z>",
         "testStrategy": "CLI integration tests covering PRD acceptance criteria 11-14: --format json output is valid JSON matching the text report for the same input; --rule trailing-space reports only that rule; --list-rules lists all seven rules and marks exactly three fixable (trailing-space, list-marker, blank-lines); unknown option, --rule nope, invalid JSON config, and a non-matching glob each exit 2 with a stderr message.",
         "acceptanceCriteria": [
           {
@@ -594,7 +594,7 @@
           }
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-10T05:34:17.492Z",
+        "updatedAt": "2026-12-11T03:20:19.131Z",
         "createdAt": "2026-12-06T19:50:48.203Z",
         "id": "7"
       },
@@ -1006,6 +1006,57 @@
         "updatedAt": "2026-12-10T05:34:19.287Z",
         "createdAt": "2026-12-09T04:04:58.680Z",
         "id": "16"
+      },
+      {
+        "title": "trailing-space reports its column in UTF-16 units, not characters",
+        "description": "trailing-space uses the regex match index as its column, which counts UTF-16 code units. A space right after an emoji (\"😀 \") is reported at column 3, but it is the 2nd character. line-length (task 5) counts code points, so the two rules disagree on columns for lines with characters outside the Basic Multilingual Plane. Fix: count code points before the match, as line-length does, and add a test.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "5": "discovered-from"
+          }
+        },
+        "subtasks": [],
+        "createdAt": "2026-12-11T03:20:20.349Z",
+        "id": "17"
+      },
+      {
+        "title": "Share the thematic-break pattern between parse.js and list-marker",
+        "description": "src/rules/list-marker.js copies THEMATIC_BREAK from src/parse.js to check that rewriting a marker does not turn a list item into a thematic break. Export it from parse.js (or a small helper) and import it in the rule, so the two cannot drift. Left out of task 6 (#28) to keep that branch off shared source files while task 5 ran in parallel.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "6": "discovered-from"
+          }
+        },
+        "subtasks": [],
+        "createdAt": "2026-12-11T03:57:49.350Z",
+        "id": "18"
+      },
+      {
+        "title": "Do not tag an empty list item under paragraph text as a list item",
+        "description": "In CommonMark an empty list item cannot interrupt a paragraph, so in \"Some text\\n*\" the * is paragraph text, not a list item. parse.js tags it list-item, so list-marker check() reports a marker that is not there; its --fix already leaves such a line alone, since a lone - there would underline a setext heading (review of #28). Tag an empty -, * or + line as text when the line before it is paragraph text, then check whether list-marker still needs its lone-dash guard. Found in the review of task 6 (#28). Related to task 14, which covers where list items end.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "6": "discovered-from"
+          }
+        },
+        "subtasks": [],
+        "createdAt": "2026-12-11T03:57:50.569Z",
+        "id": "19"
       }
     ],
     "metadata": {
@@ -1031,7 +1082,7 @@
       "tags": [
         "master"
       ],
-      "highestId": 16
+      "highestId": 19
     }
   }
 }
