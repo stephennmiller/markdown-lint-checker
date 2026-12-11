@@ -55,6 +55,18 @@ test('fix leaves a line alone when the new marker would turn it into a thematic 
   assert.equal(fix(text), text);
 });
 
+test('fix leaves an empty item under paragraph text alone, as a lone - there would underline a heading', () => {
+  // 'Some text\n-' is a setext heading, so '*' or '+' must not become '-' there.
+  for (const text of ['- a\n\nSome text\n*\n', '- a\n\nSome text\n+   \n', '- a\n\nSome text\n  *\n']) {
+    assert.deepEqual(check(text).map((p) => p.line), [4], JSON.stringify(text));
+    assert.equal(fix(text), text, JSON.stringify(text));
+  }
+});
+
+test('fix still changes an empty item that is not under paragraph text', () => {
+  assert.equal(fix('- a\n*\n\n* \n'), '- a\n-\n\n- \n');
+});
+
 test('fix on a file with one marker gives back the same text', () => {
   const text = '# Title\r\n\r\n* a\r\n  * b\r\n';
   assert.equal(fix(text), text);

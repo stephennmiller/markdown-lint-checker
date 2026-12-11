@@ -2,6 +2,7 @@
 // first one: -, * or +. Ordered items, thematic breaks and lines in a code
 // fence are not list items. Fixable.
 const THEMATIC_BREAK = /^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
+const LONE_DASH = /^[ \t]*-[ \t]*$/;
 
 // The list items whose marker differs from the first one's, and that marker.
 function offenders(doc) {
@@ -26,11 +27,14 @@ export default {
   },
   fix(doc) {
     const { first, lines } = offenders(doc);
-    return doc.map((line) => {
+    return doc.map((line, index) => {
       if (!lines.has(line)) return line;
       const content = line.content.slice(0, line.indent) + first + line.content.slice(line.indent + 1);
-      // '* - -' is a list item but '- - -' is a thematic break: leave such a line as it is.
-      return THEMATIC_BREAK.test(content) ? line : { ...line, content };
+      // Leave a line as it is when the new marker would change what it is:
+      // '* - -' is a list item but '- - -' is a thematic break, and a lone '-'
+      // under paragraph text underlines a heading.
+      const underline = LONE_DASH.test(content) && doc[index - 1]?.kind === 'text';
+      return THEMATIC_BREAK.test(content) || underline ? line : { ...line, content };
     });
   },
 };
