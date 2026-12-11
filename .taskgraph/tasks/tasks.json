@@ -1023,6 +1023,40 @@
         "subtasks": [],
         "createdAt": "2026-12-11T03:20:20.349Z",
         "id": "17"
+      },
+      {
+        "title": "Share the thematic-break pattern between parse.js and list-marker",
+        "description": "src/rules/list-marker.js copies THEMATIC_BREAK from src/parse.js to check that rewriting a marker does not turn a list item into a thematic break. Export it from parse.js (or a small helper) and import it in the rule, so the two cannot drift. Left out of task 6 (#28) to keep that branch off shared source files while task 5 ran in parallel.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "6": "discovered-from"
+          }
+        },
+        "subtasks": [],
+        "createdAt": "2026-12-11T03:57:49.350Z",
+        "id": "18"
+      },
+      {
+        "title": "Do not tag an empty list item under paragraph text as a list item",
+        "description": "In CommonMark an empty list item cannot interrupt a paragraph, so in \"Some text\\n*\" the * is paragraph text, not a list item. parse.js tags it list-item, so list-marker check() reports a marker that is not there; its --fix already leaves such a line alone, since a lone - there would underline a setext heading (review of #28). Tag an empty -, * or + line as text when the line before it is paragraph text, then check whether list-marker still needs its lone-dash guard. Found in the review of task 6 (#28). Related to task 14, which covers where list items end.",
+        "status": "pending",
+        "priority": "medium",
+        "dependencies": [],
+        "details": "",
+        "testStrategy": "",
+        "metadata": {
+          "taskLinks": {
+            "6": "discovered-from"
+          }
+        },
+        "subtasks": [],
+        "createdAt": "2026-12-11T03:57:50.569Z",
+        "id": "19"
       }
     ],
     "metadata": {
@@ -1048,7 +1082,7 @@
       "tags": [
         "master"
       ],
-      "highestId": 17
+      "highestId": 19
     }
   }
 }
